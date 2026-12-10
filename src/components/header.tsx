@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { Logo } from "./ui/logo";
 
 const NAV_LINKS = [
   { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
-  { href: "#insights", label: "Insights" },
+  { href: "#projects", label: "Projects" },
+  { href: "#estimate", label: "Estimate" },
   { href: "#pricing", label: "Pricing" },
 ];
 
@@ -31,7 +31,7 @@ export function Navigation() {
   }, []);
 
   useEffect(() => {
-    const ids = ["services", "work", "insights", "pricing", "contact"];
+    const ids = ["services", "projects", "estimate", "pricing", "contact"];
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -114,7 +114,7 @@ export function Navigation() {
               href="#contact"
               className="group hidden items-center gap-1.5 rounded-full bg-fog-100 px-5 py-2.5 text-[13px] font-medium text-ink-950 transition-all duration-300 hover:bg-white hover:shadow-[0_0_40px_-8px_rgba(255,255,255,0.45)] sm:inline-flex"
             >
-              Start a project
+              Get a quote
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
@@ -178,8 +178,9 @@ export function Navigation() {
           <div className="mt-auto space-y-4">
             <a
               href="mailto:hello@kokobuilders.co.uk"
-              className="block text-sm text-fog-400"
+              className="flex items-center gap-2 text-sm text-fog-400"
             >
+              <Phone className="h-4 w-4" />
               hello@kokobuilders.co.uk
             </a>
             <a
@@ -187,7 +188,7 @@ export function Navigation() {
               onClick={() => setOpen(false)}
               className="btn btn-primary w-full"
             >
-              Start a project
+              Get a free quote
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>

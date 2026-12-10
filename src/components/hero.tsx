@@ -1,176 +1,151 @@
+import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
-  Gauge,
-  Sparkles,
-  TrendingUp,
+  BadgeCheck,
+  HardHat,
+  Ruler,
 } from "lucide-react";
 import { Reveal } from "./ui/reveal";
 import { CountUp } from "./ui/count-up";
 
 const capabilities = [
-  "Product strategy",
-  "Brand identity",
-  "Web platforms",
-  "Mobile apps",
-  "AI systems",
-  "Design systems",
-  "Cloud & DevOps",
-  "Growth engineering",
+  "House extensions",
+  "Loft conversions",
+  "Full renovations",
+  "Kitchens",
+  "Bathrooms",
+  "Groundworks",
+  "Roofing",
+  "New builds",
+  "Brickwork",
+  "Plastering",
+  "Commercial fit-out",
+  "Garden rooms",
 ];
 
 const stats = [
-  { value: 50, suffix: "+", label: "Products shipped" },
-  { value: 12, suffix: "", label: "Senior specialists" },
-  { value: 8, suffix: "yrs", label: "Building for the web" },
-  { value: 99, suffix: "%", label: "Client retention" },
+  { value: 240, suffix: "+", label: "Projects delivered" },
+  { value: 18, suffix: "yrs", label: "Building in London" },
+  { value: 24, suffix: "", label: "Directly employed trades" },
+  { value: 96, suffix: "%", label: "Finished on time" },
 ];
 
-function Sparkline() {
-  return (
-    <svg
-      viewBox="0 0 320 110"
-      className="h-[110px] w-full"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#A78BFA" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#A78BFA" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="spark-line" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#8B5CF6" />
-          <stop offset="100%" stopColor="#22D3EE" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M0 86 C 26 82, 40 64, 62 66 S 98 82, 120 62 S 156 30, 182 38 S 214 58, 238 40 S 280 12, 320 8 L 320 110 L 0 110 Z"
-        fill="url(#spark-fill)"
-      />
-      <path
-        d="M0 86 C 26 82, 40 64, 62 66 S 98 82, 120 62 S 156 30, 182 38 S 214 58, 238 40 S 280 12, 320 8"
-        fill="none"
-        stroke="url(#spark-line)"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <circle cx="320" cy="8" r="3.5" fill="#22D3EE" />
-    </svg>
-  );
-}
+const stages = [
+  { label: "Strip out", done: true },
+  { label: "Foundations", done: true },
+  { label: "Structure", done: true },
+  { label: "Roof & glazing", active: true },
+  { label: "Finishing", done: false },
+];
 
-function HeroPreview() {
+function SitePreview() {
   return (
-    <div className="relative mx-auto w-full max-w-[520px]">
+    <div className="relative mx-auto w-full max-w-[500px]">
       <div
         className="absolute -inset-6 rounded-[36px] bg-gradient-to-tr from-brand-500/25 via-transparent to-aqua/20 blur-2xl"
         aria-hidden="true"
       />
 
-      <div className="relative rounded-[30px] border border-white/10 bg-ink-900/80 p-2 shadow-card backdrop-blur-xl">
-        <div className="rounded-[24px] border border-white/[0.06] bg-ink-950/90">
-          {/* window chrome */}
-          <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/10" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/[0.07]" />
-            <div className="ml-3 flex-1 rounded-md border border-white/[0.06] bg-white/[0.03] px-2.5 py-1 text-[10.5px] text-fog-500">
-              app.kokobuilders.co.uk/overview
-            </div>
-            <span className="flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-1 text-[10px] font-medium text-emerald-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              Live
-            </span>
-          </div>
+      <div className="relative overflow-hidden rounded-[30px] border border-white/10 bg-ink-900/80 p-2 shadow-card backdrop-blur-xl">
+        <div className="relative overflow-hidden rounded-[24px] border border-white/[0.06] bg-ink-950">
+          <div className="relative aspect-[4/5] w-full sm:aspect-[5/5.4]">
+            <Image
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+              alt="A finished rear extension with full-height glazing and a landscaped garden"
+              fill
+              priority
+              sizes="(max-width: 1024px) 90vw, 44vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/25 to-ink-950/40" />
 
-          {/* body */}
-          <div className="p-5">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.18em] text-fog-500">
-                  Monthly revenue
-                </p>
-                <p className="mt-1 text-3xl font-semibold tracking-tight text-fog-100">
-                  £248,610
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
-                <TrendingUp className="h-3 w-3" />
-                12.4%
+            {/* top bar */}
+            <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-4">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink-950/60 px-3 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-fog-100 backdrop-blur-md">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-emerald-400" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                </span>
+                On site · Week 9 of 12
+              </span>
+              <span className="rounded-full border border-white/15 bg-ink-950/60 px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-fog-200 backdrop-blur-md">
+                W4
               </span>
             </div>
 
-            <Sparkline />
-
-            <div className="mt-2 grid grid-cols-3 gap-2">
-              {[
-                { label: "Sessions", value: "18.2k" },
-                { label: "Conversion", value: "4.8%" },
-                { label: "Avg. order", value: "£136" },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5"
-                >
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-fog-500">
-                    {item.label}
+            {/* progress card */}
+            <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/10 bg-ink-950/75 p-4 backdrop-blur-xl sm:inset-x-4 sm:bottom-4">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-fog-500">
+                    Live project
                   </p>
                   <p className="mt-1 text-sm font-medium text-fog-100">
-                    {item.value}
+                    Chiswick W4 · Rear extension
                   </p>
                 </div>
-              ))}
-            </div>
+                <span className="shrink-0 rounded-full border border-brand-400/30 bg-brand-500/15 px-2.5 py-1 text-[10.5px] font-medium text-brand-200">
+                  75%
+                </span>
+              </div>
 
-            <div className="mt-3 space-y-2.5 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-              {[
-                { name: "Organic search", pct: 68 },
-                { name: "Direct", pct: 46 },
-                { name: "Referral", pct: 29 },
-              ].map((row) => (
-                <div key={row.name} className="flex items-center gap-3">
-                  <span className="w-24 text-[10.5px] text-fog-400">
-                    {row.name}
-                  </span>
-                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-brand-500 to-aqua" />
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5">
+                {stages.map((stage) => (
+                  <span
+                    key={stage.label}
+                    className={`inline-flex items-center gap-1.5 text-[10px] ${
+                      stage.active
+                        ? "text-fog-100"
+                        : stage.done
+                          ? "text-fog-400"
+                          : "text-fog-500"
+                    }`}
+                  >
                     <span
-                      className="block h-full rounded-full bg-gradient-to-r from-brand-500 to-aqua"
-                      style={{ width: `${row.pct}%` }}
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        stage.active
+                          ? "bg-aqua"
+                          : stage.done
+                            ? "bg-brand-400"
+                            : "bg-white/15"
+                      }`}
                     />
+                    {stage.label}
                   </span>
-                  <span className="text-[10.5px] tabular-nums text-fog-500">
-                    {row.pct}%
-                  </span>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       {/* floating chips */}
-      <div className="absolute -left-4 top-16 hidden animate-float items-center gap-2 rounded-2xl border border-white/10 bg-ink-900/90 px-3.5 py-2.5 shadow-card backdrop-blur-xl sm:flex">
+      <div className="absolute -left-5 top-24 hidden animate-float items-center gap-2 rounded-2xl border border-white/10 bg-ink-900/90 px-3.5 py-2.5 shadow-card backdrop-blur-xl sm:flex">
         <span className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-400/15 text-emerald-300">
-          <Gauge className="h-3.5 w-3.5" />
+          <BadgeCheck className="h-3.5 w-3.5" />
         </span>
         <div>
           <p className="text-[10px] uppercase tracking-[0.14em] text-fog-500">
-            Lighthouse
+            Fixed price
           </p>
-          <p className="text-xs font-medium text-fog-100">100 / 100</p>
+          <p className="text-xs font-medium text-fog-100">No hidden extras</p>
         </div>
       </div>
 
-      <div className="absolute -right-3 bottom-10 hidden animate-float-slow items-center gap-2 rounded-2xl border border-white/10 bg-ink-900/90 px-3.5 py-2.5 shadow-card backdrop-blur-xl sm:flex">
+      <div className="absolute -right-4 bottom-28 hidden animate-float-slow items-center gap-2 rounded-2xl border border-white/10 bg-ink-900/90 px-3.5 py-2.5 shadow-card backdrop-blur-xl sm:flex">
         <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-500/15 text-brand-300">
-          <Sparkles className="h-3.5 w-3.5" />
+          <HardHat className="h-3.5 w-3.5" />
         </span>
         <div>
           <p className="text-[10px] uppercase tracking-[0.14em] text-fog-500">
-            Deploy time
+            Site manager
           </p>
-          <p className="text-xs font-medium text-fog-100">12 seconds</p>
+          <p className="text-xs font-medium text-fog-100">Same person, start to finish</p>
         </div>
       </div>
     </div>
@@ -200,34 +175,34 @@ export function HeroSection() {
                   <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-emerald-400" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
                 </span>
-                Taking on projects for Q1 2026
+                Booking projects for spring 2026
               </span>
             </Reveal>
 
             <Reveal delay={90}>
               <h1 className="mt-7 text-balance text-[clamp(2.85rem,7.2vw,5.4rem)] font-semibold leading-[0.95] tracking-tightest text-fog-100">
-                Digital products
-                <br className="hidden sm:block" /> built to{" "}
-                <span className="font-serif italic text-gradient">outperform</span>.
+                Space to live.
+                <br className="hidden sm:block" /> Built to{" "}
+                <span className="font-serif italic text-gradient">last</span>.
               </h1>
             </Reveal>
 
             <Reveal delay={180}>
               <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-fog-400 sm:text-lg">
-                We are a London studio of designers and engineers crafting
-                websites, apps and AI systems for ambitious teams. Strategy,
-                design and code — under one roof.
+                koko builders is a family-run construction firm in west London.
+                Extensions, loft conversions, renovations and new builds — built
+                by our own trades, priced before we start, and finished properly.
               </p>
             </Reveal>
 
             <Reveal delay={260}>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a href="#work" className="btn btn-primary group">
-                  See our work
+                <a href="#estimate" className="btn btn-primary group">
+                  Estimate your build
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
-                <a href="#contact" className="btn btn-ghost group">
-                  Book a discovery call
+                <a href="#projects" className="btn btn-ghost group">
+                  See recent projects
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </div>
@@ -251,7 +226,7 @@ export function HeroSection() {
           </div>
 
           <Reveal delay={220} className="relative">
-            <HeroPreview />
+            <SitePreview />
           </Reveal>
         </div>
       </div>
@@ -271,6 +246,11 @@ export function HeroSection() {
             ))}
           </div>
         </div>
+      </div>
+
+      <div className="container-x mt-6 flex items-center justify-center gap-2 text-[11.5px] text-fog-500">
+        <Ruler className="h-3.5 w-3.5 text-brand-400" />
+        Covering Hounslow, Chiswick, Richmond, Ealing, Kingston and across west London
       </div>
     </section>
   );

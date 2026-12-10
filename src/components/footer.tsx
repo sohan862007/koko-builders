@@ -1,24 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUp, ArrowUpRight, Check, Github, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Mail } from "lucide-react";
 import { Logo } from "./ui/logo";
 
-const studioLinks = [
+const siteLinks = [
   { href: "#about", label: "About" },
-  { href: "#work", label: "Work" },
-  { href: "#insights", label: "Insights" },
-  { href: "#pricing", label: "Pricing" },
+  { href: "#projects", label: "Projects" },
+  { href: "#estimate", label: "Cost estimator" },
+  { href: "#pricing", label: "Guide pricing" },
   { href: "#contact", label: "Contact" },
 ];
 
 const serviceLinks = [
-  "AI & machine learning",
-  "Web platforms",
-  "Mobile apps",
-  "Product design",
-  "Cloud & DevOps",
-  "Automation",
+  "Extensions & loft conversions",
+  "New builds",
+  "Full renovations",
+  "Kitchens & bathrooms",
+  "Groundworks & foundations",
+  "Commercial fit-out",
 ];
 
 export function Footer() {
@@ -45,20 +45,12 @@ export function Footer() {
           <div>
             <Logo size="md" />
             <p className="mt-5 max-w-xs text-[13px] leading-relaxed text-fog-400">
-              A London digital product studio designing and building websites,
-              apps and AI systems for ambitious teams.
+              A family-run construction firm in west London. Extensions, loft
+              conversions, renovations and new builds — fixed-price quotes,
+              directly employed trades, finished properly.
             </p>
 
             <div className="mt-6 flex items-center gap-2.5">
-              <a
-                href="https://github.com/sohan862007"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-fog-300 transition-colors hover:border-white/25 hover:text-fog-100"
-                aria-label="koko builders on GitHub"
-              >
-                <Github className="h-4 w-4" />
-              </a>
               <a
                 href="mailto:hello@kokobuilders.co.uk"
                 className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-fog-300 transition-colors hover:border-white/25 hover:text-fog-100"
@@ -66,19 +58,22 @@ export function Footer() {
               >
                 <Mail className="h-4 w-4" />
               </a>
+              <span className="text-[11.5px] text-fog-500">
+                Mon–Fri, 7:30am–5:30pm
+              </span>
             </div>
           </div>
 
-          <nav aria-label="Studio">
+          <nav aria-label="Site">
             <h3 className="text-[10px] uppercase tracking-[0.2em] text-fog-500">
-              Studio
+              Site
             </h3>
-            <ul className="mt-4 space-y-2.5">
-              {studioLinks.map((link) => (
+            <ul className="mt-3 space-y-0.5">
+              {siteLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-[13px] text-fog-300 transition-colors hover:text-fog-100"
+                    className="flex min-h-[26px] items-center text-[13px] text-fog-300 transition-colors hover:text-fog-100"
                   >
                     {link.label}
                   </a>
@@ -91,12 +86,12 @@ export function Footer() {
             <h3 className="text-[10px] uppercase tracking-[0.2em] text-fog-500">
               Services
             </h3>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-0.5">
               {serviceLinks.map((service) => (
                 <li key={service}>
                   <a
                     href="#services"
-                    className="text-[13px] text-fog-300 transition-colors hover:text-fog-100"
+                    className="flex min-h-[26px] items-center text-[13px] text-fog-300 transition-colors hover:text-fog-100"
                   >
                     {service}
                   </a>
@@ -119,7 +114,7 @@ export function Footer() {
 
             <a
               href="mailto:hello@kokobuilders.co.uk"
-              className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-fog-200 transition-colors hover:text-brand-300"
+              className="mt-3 inline-flex min-h-[26px] items-center gap-1.5 text-[13px] text-fog-200 transition-colors hover:text-brand-300"
             >
               hello@kokobuilders.co.uk
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -130,7 +125,7 @@ export function Footer() {
                 htmlFor="newsletter"
                 className="block text-[11px] text-fog-500"
               >
-                Monthly notes on design &amp; engineering
+                Monthly site notes — projects, costs, planning
               </label>
               <div className="mt-2 flex gap-2">
                 <input
@@ -139,7 +134,7 @@ export function Footer() {
                   required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  placeholder="you@company.co.uk"
+                  placeholder="you@email.co.uk"
                   className="min-w-0 flex-1 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-[12.5px] text-fog-100 outline-none transition-colors placeholder:text-fog-500 focus:border-brand-400/60"
                 />
                 <button
@@ -170,7 +165,7 @@ export function Footer() {
         <div className="mt-16 select-none border-t border-white/[0.06] pt-10">
           <p
             aria-hidden="true"
-            className="text-center text-[clamp(2.5rem,11vw,9rem)] font-semibold leading-none tracking-tightest text-white/[0.06]"
+            className="bg-gradient-to-b from-white/[0.18] via-white/[0.10] to-white/[0.02] bg-clip-text text-center text-[clamp(2.5rem,11vw,9rem)] font-semibold leading-none tracking-tightest text-transparent"
           >
             koko
             <span className="font-serif italic"> builders</span>
@@ -182,7 +177,9 @@ export function Footer() {
             © 2026 koko builders. All rights reserved.
           </p>
           <div className="flex items-center gap-5">
-            <p className="text-[11.5px] text-fog-500">Designed &amp; built in London</p>
+            <p className="text-[11.5px] text-fog-500">
+              Family-run builders in west London
+            </p>
             <a
               href="#home"
               className="group inline-flex items-center gap-1.5 text-[11.5px] text-fog-400 transition-colors hover:text-fog-100"

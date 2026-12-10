@@ -17,7 +17,6 @@ export function Logo({ className = "", size = "md", href = "#home" }: LogoProps)
     <a
       href={href}
       className={`group inline-flex items-center gap-2.5 ${className}`}
-      aria-label="koko builders — home"
     >
       <span
         aria-hidden="true"

@@ -2,84 +2,91 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { Reveal } from "./ui/reveal";
 import { Section, SectionHeading } from "./ui/section-heading";
 
 type Project = {
   title: string;
-  category: "AI" | "Web" | "Mobile" | "Data";
+  location: string;
+  category: "Extensions" | "Renovation" | "New build" | "Commercial";
   year: string;
   description: string;
-  tech: string[];
+  scope: string[];
   image: string;
   metric: string;
 };
 
 const projects: Project[] = [
   {
-    title: "NeuroPulse",
-    category: "AI",
+    title: "Chiswick rear extension",
+    location: "Chiswick, W4",
+    category: "Extensions",
     year: "2025",
     description:
-      "An AI forecasting platform that gives operations teams a live view of demand, staffing and revenue.",
-    tech: ["Next.js", "Python", "TensorFlow", "Postgres"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71",
-    metric: "31% fewer stock-outs",
+      "A 6.2-metre rear extension with structural glazing and a flat sedum roof, opening a dark Victorian kitchen onto the garden.",
+    scope: ["6.2m extension", "Steel frame", "Sedum roof", "Underfloor heating"],
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c",
+    metric: "6.2m of glazing, 12 weeks",
   },
   {
-    title: "ShopFlow",
-    category: "Web",
+    title: "Richmond Victorian renovation",
+    location: "Richmond, TW9",
+    category: "Renovation",
     year: "2025",
     description:
-      "A headless commerce rebuild for a UK retailer — 1.4s load times and a checkout that finally converts.",
-    tech: ["Next.js", "Stripe", "Sanity", "Vercel"],
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",
-    metric: "+42% checkout conversion",
+      "Full back-to-brick refurbishment of a four-storey Victorian terrace — new services, restored cornice and a rebuilt staircase.",
+    scope: ["Back to brick", "Full rewire", "New plumbing", "Heritage plaster"],
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+    metric: "Four floors, 14 weeks",
   },
   {
-    title: "MetaChat",
-    category: "Mobile",
+    title: "Ealing new build",
+    location: "Ealing, W5",
+    category: "New build",
     year: "2024",
     description:
-      "An encrypted team messaging app with on-device AI summaries and a calm, focused interface.",
-    tech: ["React Native", "WebSocket", "Expo", "Supabase"],
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c",
-    metric: "180k messages / day",
+      "A five-bedroom detached house on a tight backland plot, built to SAP A with an air-source heat pump and MVHR throughout.",
+    scope: ["New foundations", "SAP A", "Heat pump", "MVHR"],
+    image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be",
+    metric: "5-bed, 9 months",
   },
   {
-    title: "AgriSense",
-    category: "Data",
+    title: "Hounslow kitchen & bathroom",
+    location: "Hounslow, TW5",
+    category: "Renovation",
     year: "2024",
     description:
-      "Field sensors and a live dashboard helping growers cut water use without touching yield.",
-    tech: ["Python", "MQTT", "TimescaleDB", "React"],
-    image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449",
-    metric: "26% less water used",
+      "Two rooms stripped and rebuilt in one programme — new drainage, a walk-in shower and a fully re-plumbed kitchen.",
+    scope: ["Walk-in shower", "Re-plumb", "Tiling", "Second fix"],
+    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea",
+    metric: "Two rooms, 5 weeks",
   },
   {
-    title: "FinGuard",
-    category: "Web",
-    year: "2023",
+    title: "Kingston commercial fit-out",
+    location: "Kingston, KT1",
+    category: "Commercial",
+    year: "2024",
     description:
-      "A compliance workspace that turns weeks of manual reporting into a single automated run.",
-    tech: ["TypeScript", "Go", "Postgres", "AWS"],
-    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3",
-    metric: "12 hrs saved / week",
+      "A 1,800 sq ft clinic refitted out of hours around a live practice, with new partitions, treatment rooms and building-control sign-off.",
+    scope: ["Cat B fit-out", "Partitions", "Out-of-hours", "Compliance"],
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab",
+    metric: "1,800 sq ft, 6 weeks",
   },
   {
-    title: "EduLive",
-    category: "Web",
+    title: "Twickenham loft conversion",
+    location: "Twickenham, TW1",
+    category: "Extensions",
     year: "2023",
     description:
-      "A live-classroom platform built for low-bandwidth regions, with offline-first lesson playback.",
-    tech: ["React", "WebRTC", "Node.js", "Redis"],
-    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7",
-    metric: "94% lesson completion",
+      "A rear dormer with an en-suite and bespoke joinery, built without touching the family's existing roofline for long.",
+    scope: ["Rear dormer", "En-suite", "Joinery", "Roof lights"],
+    image: "https://images.unsplash.com/photo-1590069261209-f8e9b8642343",
+    metric: "Dormer + en-suite, 8 weeks",
   },
 ];
 
-const filters = ["All", "AI", "Web", "Mobile", "Data"] as const;
+const filters = ["All", "Extensions", "Renovation", "New build", "Commercial"] as const;
 type Filter = (typeof filters)[number];
 
 function tiltHandlers() {
@@ -113,29 +120,29 @@ export function ProjectsSection() {
   );
 
   return (
-    <Section id="work" className="bg-ink-900/40">
+    <Section id="projects" className="bg-ink-900/40">
       <div className="container-x">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            eyebrow="Selected work"
+            eyebrow="Recent projects"
             title={
               <>
-                Products that earn their{" "}
-                <span className="font-serif italic text-fog-300">keep</span>.
+                Work you can{" "}
+                <span className="font-serif italic text-fog-300">walk around</span>.
               </>
             }
-            description="A snapshot of recent launches. Every engagement starts with the number we are trying to move."
+            description="A snapshot of recent builds across west London — scope, programme and what the client actually got."
           />
 
           <Reveal delay={200}>
-            <div className="flex flex-wrap gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] p-1.5">
+            <div className="flex flex-wrap gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] p-1.5">
               {filters.map((item) => (
                 <button
                   key={item}
                   type="button"
                   onClick={() => setFilter(item)}
                   aria-pressed={filter === item}
-                  className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-all duration-300 ${
+                  className={`min-h-[26px] rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-all duration-300 ${
                     filter === item
                       ? "bg-fog-100 text-ink-950"
                       : "text-fog-400 hover:text-fog-100"
@@ -184,8 +191,9 @@ export function ProjectsSection() {
                         <h3 className="text-xl font-medium tracking-tight text-fog-100">
                           {project.title}
                         </h3>
-                        <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-fog-400">
-                          {project.metric}
+                        <p className="mt-1 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-fog-400">
+                          <MapPin className="h-3 w-3" />
+                          {project.location} · {project.metric}
                         </p>
                       </div>
                       <span className="font-serif text-sm italic text-fog-400">
@@ -200,12 +208,12 @@ export function ProjectsSection() {
                     {project.description}
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                    {project.tech.map((tech) => (
+                    {project.scope.map((item) => (
                       <span
-                        key={tech}
+                        key={item}
                         className="rounded-full border border-white/[0.07] bg-white/[0.03] px-2.5 py-1 text-[10.5px] text-fog-400"
                       >
-                        {tech}
+                        {item}
                       </span>
                     ))}
                   </div>
@@ -218,14 +226,15 @@ export function ProjectsSection() {
         <Reveal delay={120}>
           <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-3xl border border-white/[0.07] bg-white/[0.02] px-6 py-6 sm:flex-row">
             <p className="text-sm text-fog-400">
-              Want the full case studies, including the numbers behind them?
+              Want to see the detail? We can arrange a visit to a finished job or a
+              live site.
             </p>
             <a
               href="#contact"
               className="group inline-flex items-center gap-2 text-sm font-medium text-fog-100"
             >
-              <span className="link-underline">Request the portfolio</span>
-              <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span className="link-underline">Arrange a site visit</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
         </Reveal>

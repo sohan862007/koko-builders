@@ -6,7 +6,6 @@ import {
   Check,
   Clock,
   Copy,
-  Github,
   Loader2,
   Mail,
   MapPin,
@@ -17,7 +16,8 @@ import { Reveal } from "./ui/reveal";
 type Fields = {
   name: string;
   email: string;
-  company: string;
+  postcode: string;
+  projectType: string;
   budget: string;
   message: string;
 };
@@ -27,16 +27,27 @@ type Status = "idle" | "submitting" | "success";
 const initialFields: Fields = {
   name: "",
   email: "",
-  company: "",
+  postcode: "",
+  projectType: "",
   budget: "",
   message: "",
 };
 
+const projectTypes = [
+  "House extension",
+  "Loft conversion",
+  "Full renovation",
+  "New build",
+  "Kitchen or bathroom",
+  "Commercial fit-out",
+  "Something else",
+];
+
 const budgets = [
-  "Under £5k",
-  "£5k – £15k",
-  "£15k – £40k",
-  "£40k+",
+  "Under £25k",
+  "£25k – £75k",
+  "£75k – £150k",
+  "£150k+",
   "Not sure yet",
 ];
 
@@ -48,6 +59,12 @@ function validate(fields: Fields) {
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fields.email.trim())) {
     errors.email = "Enter a valid email address.";
+  }
+  if (!/^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test(fields.postcode.trim())) {
+    errors.postcode = "Enter a valid UK postcode, e.g. TW5 9DH.";
+  }
+  if (!fields.projectType) {
+    errors.projectType = "Pick the closest option.";
   }
   if (fields.message.trim().length < 20) {
     errors.message = "A little more detail helps — at least 20 characters.";
@@ -116,22 +133,22 @@ export default function ContactSection() {
             <Reveal>
               <span className="eyebrow">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Start a project
+                Book a survey
               </span>
             </Reveal>
 
             <Reveal delay={80}>
               <h2 className="mt-6 text-balance text-4xl font-semibold leading-[1.02] tracking-tightest text-fog-100 sm:text-5xl">
-                Tell us what you are{" "}
-                <span className="font-serif italic text-fog-300">building</span>.
+                Tell us what you want to{" "}
+                <span className="font-serif italic text-fog-300">build</span>.
               </h2>
             </Reveal>
 
             <Reveal delay={150}>
               <p className="mt-5 max-w-md text-pretty text-[15px] leading-relaxed text-fog-400">
-                Send a short brief and we will reply within one working day with
-                next steps, a rough timeline and an honest view of whether we
-                are the right fit.
+                Send a few details and we will reply within one working day with
+                next steps, a rough budget band and a date to visit the property.
+                Surveys are free and there is no obligation to book.
               </p>
             </Reveal>
 
@@ -182,7 +199,7 @@ export default function ContactSection() {
                   </span>
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.18em] text-fog-500">
-                      Studio address
+                      Office address
                     </p>
                     <address className="mt-1 text-sm not-italic leading-relaxed text-fog-200">
                       66 St. Leonards Gardens
@@ -202,10 +219,10 @@ export default function ContactSection() {
                   </span>
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.18em] text-fog-500">
-                      Response time
+                      On site &amp; in the office
                     </p>
                     <p className="mt-1 text-sm text-fog-200">
-                      Within one working day, Mon–Fri
+                      Mon–Fri, 7:30am–5:30pm · Sat by arrangement
                     </p>
                   </div>
                 </div>
@@ -214,15 +231,6 @@ export default function ContactSection() {
 
             <Reveal delay={320}>
               <div className="mt-8 flex items-center gap-3">
-                <a
-                  href="https://github.com/sohan862007"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-fog-300 transition-colors hover:border-white/25 hover:text-fog-100"
-                  aria-label="koko builders on GitHub"
-                >
-                  <Github className="h-4 w-4" />
-                </a>
                 <a
                   href="mailto:hello@kokobuilders.co.uk?subject=Project%20enquiry"
                   className="inline-flex items-center gap-2 text-[13px] text-fog-400 transition-colors hover:text-fog-100"
@@ -251,9 +259,9 @@ export default function ContactSection() {
                     Thanks{fields.name ? `, ${fields.name.split(" ")[0]}` : ""}.
                   </h3>
                   <p className="mt-2 max-w-sm text-sm leading-relaxed text-fog-400">
-                    Your message is with us. We will reply to{" "}
-                    <span className="text-fog-200">{fields.email}</span> within
-                    one working day.
+                    Your enquiry is with us. We will reply to{" "}
+                    <span className="text-fog-200">{fields.email}</span> within one
+                    working day — usually sooner.
                   </p>
                   <button
                     type="button"
@@ -264,14 +272,14 @@ export default function ContactSection() {
                     }}
                     className="btn btn-ghost mt-8"
                   >
-                    Send another message
+                    Send another enquiry
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-medium text-fog-100">
-                      Project brief
+                      Project enquiry
                     </h3>
                     <span className="text-[11px] text-fog-500">
                       Takes about 2 minutes
@@ -319,7 +327,7 @@ export default function ContactSection() {
                         autoComplete="email"
                         value={fields.email}
                         onChange={(e) => update("email", e.target.value)}
-                        placeholder="alex@company.co.uk"
+                        placeholder="alex@email.co.uk"
                         className={`field ${errors.email ? "field-error" : ""}`}
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? "email-error" : undefined}
@@ -335,44 +343,59 @@ export default function ContactSection() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label
-                        htmlFor="company"
+                        htmlFor="postcode"
                         className="mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-fog-500"
                       >
-                        Company
+                        Property postcode *
                       </label>
                       <input
-                        id="company"
-                        name="company"
+                        id="postcode"
+                        name="postcode"
                         type="text"
-                        autoComplete="organization"
-                        value={fields.company}
-                        onChange={(e) => update("company", e.target.value)}
-                        placeholder="Optional"
-                        className="field"
+                        autoComplete="postal-code"
+                        value={fields.postcode}
+                        onChange={(e) => update("postcode", e.target.value)}
+                        placeholder="TW5 9DH"
+                        className={`field ${errors.postcode ? "field-error" : ""}`}
+                        aria-invalid={Boolean(errors.postcode)}
+                        aria-describedby={
+                          errors.postcode ? "postcode-error" : undefined
+                        }
                       />
+                      {errors.postcode ? (
+                        <p id="postcode-error" role="alert" className="mt-1.5 text-[11.5px] text-red-400">
+                          {errors.postcode}
+                        </p>
+                      ) : null}
                     </div>
 
                     <div>
                       <label
-                        htmlFor="budget"
+                        htmlFor="projectType"
                         className="mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-fog-500"
                       >
-                        Budget
+                        Project type *
                       </label>
                       <div className="relative">
                         <select
-                          id="budget"
-                          name="budget"
-                          value={fields.budget}
-                          onChange={(e) => update("budget", e.target.value)}
-                          className="field appearance-none pr-10"
+                          id="projectType"
+                          name="projectType"
+                          value={fields.projectType}
+                          onChange={(e) => update("projectType", e.target.value)}
+                          className={`field appearance-none pr-10 ${
+                            errors.projectType ? "field-error" : ""
+                          }`}
+                          aria-invalid={Boolean(errors.projectType)}
+                          aria-describedby={
+                            errors.projectType ? "projectType-error" : undefined
+                          }
                         >
                           <option value="" className="bg-ink-900">
-                            Select a range
+                            Select one
                           </option>
-                          {budgets.map((budget) => (
-                            <option key={budget} value={budget} className="bg-ink-900">
-                              {budget}
+                          {projectTypes.map((type) => (
+                            <option key={type} value={type} className="bg-ink-900">
+                              {type}
                             </option>
                           ))}
                         </select>
@@ -389,6 +412,54 @@ export default function ContactSection() {
                           </svg>
                         </span>
                       </div>
+                      {errors.projectType ? (
+                        <p
+                          id="projectType-error"
+                          role="alert"
+                          className="mt-1.5 text-[11.5px] text-red-400"
+                        >
+                          {errors.projectType}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="budget"
+                      className="mb-1.5 block text-[11px] uppercase tracking-[0.14em] text-fog-500"
+                    >
+                      Budget
+                    </label>
+                    <div className="relative">
+                      <select
+                        id="budget"
+                        name="budget"
+                        value={fields.budget}
+                        onChange={(e) => update("budget", e.target.value)}
+                        className="field appearance-none pr-10"
+                      >
+                        <option value="" className="bg-ink-900">
+                          Select a range
+                        </option>
+                        {budgets.map((budget) => (
+                          <option key={budget} value={budget} className="bg-ink-900">
+                            {budget}
+                          </option>
+                        ))}
+                      </select>
+                      <span className="pointer-events-none absolute inset-y-0 right-4 grid place-items-center text-fog-500">
+                        <svg
+                          className="h-4 w-4"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          aria-hidden="true"
+                        >
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </span>
                     </div>
                   </div>
 
@@ -411,7 +482,7 @@ export default function ContactSection() {
                       maxLength={600}
                       value={fields.message}
                       onChange={(e) => update("message", e.target.value)}
-                      placeholder="What are you building, who is it for, and what does success look like?"
+                      placeholder="The property, the rooms involved, what you want to change, and any deadlines (planning, a sale, a baby on the way)."
                       className={`field resize-none ${errors.message ? "field-error" : ""}`}
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? "message-error" : undefined}
@@ -435,15 +506,15 @@ export default function ContactSection() {
                       </>
                     ) : (
                       <>
-                        Send project brief
+                        Request a site visit
                         <Send className="h-4 w-4" />
                       </>
                     )}
                   </button>
 
                   <p className="text-center text-[11px] leading-relaxed text-fog-500">
-                    By sending this you agree to be contacted about your
-                    enquiry. We never share your details.
+                    By sending this you agree to be contacted about your enquiry.
+                    We never share your details.
                   </p>
                 </form>
               )}

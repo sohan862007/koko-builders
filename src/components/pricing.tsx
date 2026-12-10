@@ -8,8 +8,9 @@ import { Section, SectionHeading } from "./ui/section-heading";
 type Plan = {
   name: string;
   tagline: string;
-  monthly: number;
-  yearly: number;
+  total: number;
+  perSqm: number;
+  unit: string;
   features: string[];
   cta: string;
   popular?: boolean;
@@ -17,62 +18,67 @@ type Plan = {
 
 const plans: Plan[] = [
   {
-    name: "Starter",
-    tagline: "For founders validating a first product.",
-    monthly: 29,
-    yearly: 23,
+    name: "Small works",
+    tagline: "One room, one job, done properly.",
+    total: 12500,
+    perSqm: 1750,
+    unit: "project",
     features: [
-      "One active project",
-      "Up to 5 pages or screens",
-      "Design + build",
-      "2 revision rounds",
-      "Email support",
+      "Strip out and waste removal",
+      "First and second fix electrics",
+      "Plumbing, tiling and finishes",
+      "Plastering and decoration",
+      "Typically 3–6 weeks on site",
+      "12-month workmanship guarantee",
     ],
-    cta: "Start with Starter",
+    cta: "Price a small job",
   },
   {
-    name: "Studio",
-    tagline: "For teams shipping and iterating monthly.",
-    monthly: 79,
-    yearly: 63,
+    name: "Full renovation",
+    tagline: "Whole-house refurbishment, start to finish.",
+    total: 68000,
+    perSqm: 1650,
+    unit: "project",
     features: [
-      "Two active projects",
-      "Unlimited pages & screens",
-      "Design system included",
-      "Unlimited revisions",
-      "Priority support (24h)",
-      "Monthly analytics report",
+      "Everything in small works",
+      "Structural work and steel beams",
+      "Full rewire and re-plumb",
+      "Kitchen and bathroom installation",
+      "Weekly photo updates",
+      "Typically 10–16 weeks on site",
+      "Dedicated site manager",
     ],
-    cta: "Choose Studio",
+    cta: "Plan a renovation",
     popular: true,
   },
   {
-    name: "Scale",
-    tagline: "For companies that need a product partner.",
-    monthly: 199,
-    yearly: 159,
+    name: "New build & extensions",
+    tagline: "Groundworks to handover, one contract.",
+    total: 95000,
+    perSqm: 2400,
+    unit: "project",
     features: [
-      "Dedicated squad",
-      "Unlimited projects",
-      "AI & cloud engineering",
-      "Dedicated Slack channel",
-      "Same-day support",
-      "Quarterly strategy review",
-      "SLA guarantee",
+      "Architectural and structural coordination",
+      "Groundworks and foundations",
+      "Roofing, glazing and brickwork",
+      "Building control and SAP compliance",
+      "Dedicated site manager",
+      "Typically 12–30 weeks on site",
+      "12-month workmanship guarantee",
     ],
-    cta: "Talk to us",
+    cta: "Discuss a build",
   },
 ];
 
 const included = [
-  "No lock-in contracts",
-  "UK-based team",
-  "Weekly progress demos",
-  "You own all IP",
+  "Fixed price agreed in writing",
+  "Directly employed trades",
+  "Weekly photo updates",
+  "12-month guarantee",
 ];
 
 export function PricingSection() {
-  const [yearly, setYearly] = useState(false);
+  const [perSqm, setPerSqm] = useState(false);
 
   return (
     <Section id="pricing" className="bg-ink-900/40">
@@ -80,47 +86,38 @@ export function PricingSection() {
         <div className="flex flex-col items-center text-center">
           <SectionHeading
             align="center"
-            eyebrow="Pricing"
+            eyebrow="Guide pricing"
             title={
               <>
-                Simple plans,{" "}
+                Real numbers,{" "}
                 <span className="font-serif italic text-fog-300">no</span>{" "}
-                surprises.
+                theatre.
               </>
             }
-            description="Transparent monthly pricing in pounds. Switch to annual billing and save 20%."
+            description="Starting points based on recent west London jobs. View a typical project total or a per-square-metre rate — then we sharpen it after the survey."
           />
 
           <Reveal delay={200}>
-            <div className="mt-9 inline-flex items-center gap-3 rounded-full border border-white/[0.08] bg-white/[0.03] p-1.5">
+            <div className="mt-9 inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] p-1.5">
               <button
                 type="button"
-                onClick={() => setYearly(false)}
-                aria-pressed={!yearly}
+                onClick={() => setPerSqm(false)}
+                aria-pressed={!perSqm}
                 className={`rounded-full px-4 py-2 text-[12.5px] font-medium transition-all duration-300 ${
-                  !yearly ? "bg-fog-100 text-ink-950" : "text-fog-400 hover:text-fog-100"
+                  !perSqm ? "bg-fog-100 text-ink-950" : "text-fog-400 hover:text-fog-100"
                 }`}
               >
-                Monthly
+                Project total
               </button>
               <button
                 type="button"
-                onClick={() => setYearly(true)}
-                aria-pressed={yearly}
-                className={`flex items-center gap-2 rounded-full px-4 py-2 text-[12.5px] font-medium transition-all duration-300 ${
-                  yearly ? "bg-fog-100 text-ink-950" : "text-fog-400 hover:text-fog-100"
+                onClick={() => setPerSqm(true)}
+                aria-pressed={perSqm}
+                className={`rounded-full px-4 py-2 text-[12.5px] font-medium transition-all duration-300 ${
+                  perSqm ? "bg-fog-100 text-ink-950" : "text-fog-400 hover:text-fog-100"
                 }`}
               >
-                Yearly
-                <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
-                    yearly
-                      ? "bg-emerald-500/15 text-emerald-600"
-                      : "bg-emerald-400/10 text-emerald-300"
-                  }`}
-                >
-                  -20%
-                </span>
+                Per m²
               </button>
             </div>
           </Reveal>
@@ -128,8 +125,8 @@ export function PricingSection() {
 
         <div className="mt-14 grid gap-4 lg:grid-cols-3">
           {plans.map((plan, index) => {
-            const price = yearly ? plan.yearly : plan.monthly;
-            const total = price * 12;
+            const price = perSqm ? plan.perSqm : plan.total;
+            const unit = perSqm ? "m²" : plan.unit;
 
             return (
               <Reveal key={plan.name} delay={index * 80} className="h-full">
@@ -163,15 +160,18 @@ export function PricingSection() {
                     </div>
 
                     <div className="mt-7 flex items-end gap-1.5">
-                      <span className="text-4xl font-semibold tracking-tight text-fog-100 tabular-nums">
-                        £{price}
+                      <span className="text-[11px] uppercase tracking-[0.14em] text-fog-500">
+                        from
                       </span>
-                      <span className="pb-1 text-sm text-fog-500">/month</span>
+                      <span className="text-4xl font-semibold tracking-tight text-fog-100 tabular-nums">
+                        £{price.toLocaleString("en-GB")}
+                      </span>
+                      <span className="pb-1 text-sm text-fog-500">/{unit}</span>
                     </div>
                     <p className="mt-1.5 h-5 text-[11.5px] text-fog-500">
-                      {yearly
-                        ? `Billed £${total.toLocaleString("en-GB")} yearly`
-                        : "Billed monthly, cancel anytime"}
+                      {perSqm
+                        ? `Typical ${plan.total >= 90000 ? "new build or extension" : plan.total >= 60000 ? "whole-house renovation" : "one-room overhaul"}`
+                        : "Indicative starting point for a typical job"}
                     </p>
 
                     <a
@@ -224,7 +224,9 @@ export function PricingSection() {
                 </li>
               ))}
             </ul>
-            <p className="text-[11.5px] text-fog-500">Prices exclude VAT.</p>
+            <p className="text-[11.5px] text-fog-500">
+              Guide prices exclude VAT. Final quote follows a site survey.
+            </p>
           </div>
         </Reveal>
       </div>

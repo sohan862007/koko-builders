@@ -3,8 +3,8 @@ import { HeroSection } from "../components/hero";
 import { AboutSection } from "../components/about";
 import { ServicesSection } from "../components/services";
 import { ProjectsSection } from "../components/projects";
-import { StudioGallery } from "../components/gallery";
-import { DashboardSection } from "../components/dashboard";
+import { SiteGallery } from "../components/gallery";
+import { EstimatorSection } from "../components/estimator";
 import { PricingSection } from "../components/pricing";
 import { TestimonialsSection } from "../components/testimonials";
 import ContactSection from "../components/contact";
@@ -18,8 +18,8 @@ export default function Home() {
       <AboutSection />
       <ServicesSection />
       <ProjectsSection />
-      <StudioGallery />
-      <DashboardSection />
+      <SiteGallery />
+      <EstimatorSection />
       <PricingSection />
       <TestimonialsSection />
       <ContactSection />

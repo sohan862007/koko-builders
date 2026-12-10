@@ -8,39 +8,39 @@ import { Section, SectionHeading } from "./ui/section-heading";
 const testimonials = [
   {
     quote:
-      "koko rebuilt our storefront in nine weeks and the difference was immediate. Page loads dropped below 1.5 seconds and checkout conversion went up 42%. They think like product owners, not suppliers.",
-    name: "Sarah Chen",
-    role: "Head of Digital",
-    company: "Northline Retail",
-    initials: "SC",
-    metric: "+42% conversion",
+      "We had been quoted six months by two other firms. koko gave us a fixed price, a twelve-week programme and hit it. The Friday photos meant we never once had to chase anyone for an update.",
+    name: "Priya & Tom Shah",
+    role: "Homeowners",
+    company: "Chiswick, W4",
+    initials: "PS",
+    metric: "Delivered in 12 weeks, on budget",
   },
   {
     quote:
-      "The AI forecasting tool they built now runs our entire planning cycle. What used to take our ops team two days a week is automated, and the forecasts are more accurate than our old spreadsheets ever were.",
-    name: "Marcus Webb",
-    role: "Operations Director",
-    company: "DataFlow Logistics",
-    initials: "MW",
-    metric: "12 hrs saved weekly",
+      "They found the original cornice under three layers of boarding and put it back properly. That tells you everything about how they treat a period house — and how they treat your money.",
+    name: "Eleanor Whitfield",
+    role: "Homeowner",
+    company: "Richmond, TW9",
+    initials: "EW",
+    metric: "Four floors, 14 weeks",
   },
   {
     quote:
-      "We had a design system that looked great in Figma and fell apart in code. koko shipped it as real components, documented, accessible and adopted by three product teams in a month.",
-    name: "Elena Rodriguez",
-    role: "VP Product",
-    company: "MediCare Group",
-    initials: "ER",
-    metric: "3 teams onboarded",
+      "Building a house while living abroad is not something I would recommend — unless you have a builder who sends photos every single Friday. Nothing was ever hidden, and the final account matched the quote.",
+    name: "Daniel Okafor",
+    role: "Homeowner",
+    company: "Ealing, W5",
+    initials: "DO",
+    metric: "Quote matched final invoice",
   },
   {
     quote:
-      "Clear scope, clear pricing, no drama. They flagged risks early, delivered ahead of schedule and stayed on for support after launch. Easily the best engineering partner we have worked with.",
-    name: "James Wilson",
-    role: "Founder",
-    company: "ShopFlow",
-    initials: "JW",
-    metric: "Shipped 2 weeks early",
+      "Small job, treated like it mattered. They protected the stairs, cleaned up every evening and the tiling is genuinely perfect. We have already booked them for the loft.",
+    name: "Aisha Rahman",
+    role: "Homeowner",
+    company: "Hounslow, TW5",
+    initials: "AR",
+    metric: "Two rooms, five weeks",
   },
 ];
 
@@ -71,7 +71,7 @@ export function TestimonialsSection() {
       <div className="container-x">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
-            eyebrow="Client words"
+            eyebrow="Homeowner words"
             title={
               <>
                 The part where{" "}
@@ -112,7 +112,7 @@ export function TestimonialsSection() {
             onBlur={() => setPaused(false)}
             aria-roledescription="carousel"
             role="region"
-            aria-label="Client testimonials"
+            aria-label="Homeowner testimonials"
           >
             {testimonials.map((item, index) => (
               <article
@@ -178,8 +178,8 @@ export function TestimonialsSection() {
                       </p>
                       <div className="mt-5 h-px w-full bg-white/[0.07]" />
                       <p className="mt-5 text-[12px] leading-relaxed text-fog-500">
-                        Measured after launch and reviewed with the client team
-                        every month.
+                        Checked at handover and reviewed again at the twelve-month
+                        guarantee visit.
                       </p>
                     </div>
                   </div>
@@ -189,7 +189,7 @@ export function TestimonialsSection() {
           </div>
         </Reveal>
 
-        <div className="mt-6 flex items-center justify-center gap-2">
+        <div className="mt-4 flex items-center justify-center gap-1">
           {testimonials.map((item, index) => (
             <button
               key={item.name}
@@ -197,12 +197,16 @@ export function TestimonialsSection() {
               onClick={() => setActive(index)}
               aria-label={`Show testimonial from ${item.name}`}
               aria-current={index === active}
-              className={`h-1 rounded-full transition-all duration-500 ${
-                index === active
-                  ? "w-8 bg-fog-100"
-                  : "w-4 bg-white/15 hover:bg-white/30"
-              }`}
-            />
+              className="group grid h-8 place-items-center px-1"
+            >
+              <span
+                className={`block h-1 rounded-full transition-all duration-500 ${
+                  index === active
+                    ? "w-8 bg-fog-100"
+                    : "w-4 bg-white/15 group-hover:bg-white/30"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

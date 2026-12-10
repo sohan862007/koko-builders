@@ -8,44 +8,44 @@ type Shot = { src: string; alt: string; label: string };
 
 const shots: Shot[] = [
   {
-    src: "https://images.unsplash.com/photo-1497366216548-37526070297c",
-    alt: "The koko builders studio in London",
-    label: "The studio",
+    src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5",
+    alt: "A koko builders site mid-construction with scaffolding and concrete",
+    label: "On site",
   },
   {
-    src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c",
-    alt: "Designers and engineers reviewing work together",
-    label: "Design review",
+    src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd",
+    alt: "Two trades in hard hats working on a residential build",
+    label: "The crew",
   },
   {
-    src: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6",
-    alt: "Code on a monitor during a build session",
-    label: "Build day",
+    src: "https://images.unsplash.com/photo-1517581177682-a085bb7ffb15",
+    alt: "A crane lifting materials above a London construction site",
+    label: "Steel going up",
   },
   {
-    src: "https://images.unsplash.com/photo-1531482615713-2afd69097998",
-    alt: "Team sketching product flows on a whiteboard",
-    label: "Discovery sprint",
+    src: "https://images.unsplash.com/photo-1590069261209-f8e9b8642343",
+    alt: "A finished contemporary home extension at dusk",
+    label: "Handover day",
   },
   {
-    src: "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
-    alt: "The team working at their desks",
-    label: "Deep work",
+    src: "https://images.unsplash.com/photo-1541976590-713941681591",
+    alt: "Builders checking drawings together on site",
+    label: "Setting out",
   },
   {
-    src: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158",
-    alt: "A product designer working on interface details",
-    label: "Interface craft",
+    src: "https://images.unsplash.com/photo-1505798577917-a65157d3320a",
+    alt: "A bricklayer working on an exterior wall",
+    label: "Brickwork",
   },
   {
-    src: "https://images.unsplash.com/photo-1551434678-e076c223a692",
-    alt: "A project kick-off meeting",
-    label: "Kick-off",
+    src: "https://images.unsplash.com/photo-1531834685032-c34bf0d84c77",
+    alt: "Engineers reviewing plans in a workshop",
+    label: "First fix",
   },
   {
-    src: "https://images.unsplash.com/photo-1561070791-2526d30994b5",
-    alt: "Design and brand artefacts laid out on a desk",
-    label: "Brand work",
+    src: "https://images.unsplash.com/photo-1581094794329-c8112a89af12",
+    alt: "A site engineer inspecting work under construction",
+    label: "Quality check",
   },
 ];
 
@@ -83,22 +83,22 @@ function Row({ items, reverse = false }: { items: Shot[]; reverse?: boolean }) {
   );
 }
 
-export function StudioGallery() {
+export function SiteGallery() {
   return (
     <section
-      aria-label="Inside the koko builders studio"
+      aria-label="Photos from koko builders sites"
       className="relative overflow-hidden border-t border-white/[0.06] py-16 sm:py-20"
     >
       <div className="container-x mb-8 flex items-end justify-between gap-6">
         <Reveal>
           <span className="eyebrow">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-            Inside the studio
+            From the site
           </span>
         </Reveal>
         <Reveal delay={120} className="hidden sm:block">
           <p className="text-[12px] text-fog-500">
-            One small team. Eight years. A lot of shipped product.
+            Eighteen years. Hundreds of early starts. No skipped steps.
           </p>
         </Reveal>
       </div>
@@ -114,7 +114,7 @@ export function StudioGallery() {
             href="#contact"
             className="group inline-flex items-center gap-2 text-[13px] font-medium text-fog-200 transition-colors hover:text-brand-300"
           >
-            <span className="link-underline">Come and see the studio</span>
+            <span className="link-underline">Walk a live site with us</span>
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </Reveal>

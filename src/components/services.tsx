@@ -3,12 +3,12 @@
 import Image from "next/image";
 import {
   ArrowUpRight,
-  BrainCircuit,
-  Cloud,
-  Code2,
-  PenTool,
-  Smartphone,
-  Workflow,
+  Bath,
+  Building2,
+  Hammer,
+  Home,
+  Layers,
+  Store,
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "./ui/reveal";
@@ -26,57 +26,57 @@ type Service = {
 
 const services: Service[] = [
   {
-    title: "AI & machine learning",
+    title: "Extensions & loft conversions",
     description:
-      "LLM assistants, retrieval pipelines and predictive models that plug into your existing product and actually ship.",
-    icon: BrainCircuit,
+      "Rear, side and wrap-around extensions plus dormer and mansard lofts — designed, priced and built by one team, from foundations to final coat.",
+    icon: Home,
     span: "md:col-span-4",
-    tags: ["LLM apps", "RAG", "Forecasting", "Computer vision"],
+    tags: ["Rear extensions", "Dormer lofts", "Mansard", "Structural glazing"],
     image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750",
     featured: true,
   },
   {
-    title: "Web platforms",
+    title: "New builds",
     description:
-      "Fast, accessible, search-friendly sites and dashboards built with Next.js and TypeScript.",
-    icon: Code2,
+      "Single plots and small developments, built weather-tight and handed over with all certificates in place.",
+    icon: Building2,
     span: "md:col-span-2",
-    tags: ["Next.js", "React", "Headless CMS"],
+    tags: ["Single plots", "Foundations", "Roofing"],
   },
   {
-    title: "Mobile apps",
+    title: "Full renovations",
     description:
-      "Native-quality iOS and Android apps from a single codebase, released straight to the stores.",
-    icon: Smartphone,
+      "Back-to-brick refurbishment of period and modern homes, including rewires, plumbing and structural work.",
+    icon: Hammer,
     span: "md:col-span-2",
-    tags: ["React Native", "Expo", "Store launch"],
+    tags: ["Back to brick", "Rewires", "Structural"],
   },
   {
-    title: "Product design",
+    title: "Kitchens & bathrooms",
     description:
-      "Research, flows, UI and design systems that make complex products feel effortless.",
-    icon: PenTool,
+      "Supply and fit, or fit-only — tiling, first and second fix plumbing and electrics handled in-house.",
+    icon: Bath,
     span: "md:col-span-2",
-    tags: ["UX research", "UI design", "Design systems"],
+    tags: ["Tiling", "First & second fix", "Underfloor heating"],
   },
   {
-    title: "Cloud & DevOps",
+    title: "Groundworks & foundations",
     description:
-      "Infrastructure as code, CI/CD and observability so releases are boring and reliable.",
-    icon: Cloud,
+      "Excavation, drainage, concrete and steel — the unglamorous part that decides whether a build lasts.",
+    icon: Layers,
     span: "md:col-span-2",
-    tags: ["AWS", "Terraform", "CI/CD"],
+    tags: ["Excavation", "Drainage", "Steelwork"],
   },
   {
-    title: "Automation & integrations",
+    title: "Commercial fit-out",
     description:
-      "We connect the tools your team already uses and remove the manual work between them — from CRM syncs to internal ops bots.",
-    icon: Workflow,
+      "Cafés, clinics, salons and offices refitted around your opening date. Out-of-hours working, building-control sign-off and a programme we actually hold to — so you can open on the day you told your customers.",
+    icon: Store,
     span: "md:col-span-6",
-    tags: ["Workflow automation", "API integrations", "Internal tools"],
+    tags: ["Cat A & B", "Out-of-hours", "Shopfronts", "Compliance"],
     image:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31",
+      "https://images.unsplash.com/photo-1497366216548-37526070297c",
   },
 ];
 
@@ -150,7 +150,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
               href="#contact"
               className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-medium text-fog-100 transition-colors hover:border-white/25 hover:bg-white/[0.07]"
             >
-              Automate your ops
+              Discuss a fit-out
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
@@ -166,21 +166,17 @@ export function ServicesSection() {
       <div className="container-x">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            eyebrow="What we do"
+            eyebrow="What we build"
             title={
               <>
-                Everything you need to{" "}
-                <span className="font-serif italic text-fog-300">launch</span>{" "}
-                and grow.
+                From the footings{" "}
+                <span className="font-serif italic text-fog-300">up</span>.
               </>
             }
-            description="Six disciplines, one accountable team. Pick a single service or hand us the whole product."
+            description="Six disciplines, one accountable team. Take a single package or hand us the whole project from demolition to handover."
           />
           <Reveal delay={220}>
-            <a
-              href="#contact"
-              className="btn btn-ghost shrink-0"
-            >
+            <a href="#contact" className="btn btn-ghost shrink-0">
               Discuss your project
               <ArrowUpRight className="h-4 w-4" />
             </a>

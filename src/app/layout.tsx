@@ -20,33 +20,36 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL("https://kokobuilders.co.uk"),
   title: {
-    default: "koko builders — Digital product studio",
+    default: "koko builders — Construction & renovation in London",
     template: "%s — koko builders",
   },
   description:
-    "koko builders is a London-based digital product studio. We design and build high-performance websites, mobile apps and AI systems for ambitious teams.",
+    "koko builders is a family-run construction firm in west London. Extensions, loft conversions, full renovations, new builds and commercial fit-outs — fixed-price quotes, directly employed trades, 12-month guarantee.",
   keywords: [
-    "digital studio",
-    "web development",
-    "app development",
-    "product design",
-    "AI",
-    "London",
+    "builders London",
+    "construction company London",
+    "house extension",
+    "loft conversion",
+    "home renovation",
+    "kitchen fitting",
+    "new build",
+    "commercial fit out",
+    "Hounslow",
     "United Kingdom",
   ],
   openGraph: {
-    title: "koko builders — Digital product studio",
+    title: "koko builders — Construction & renovation in London",
     description:
-      "We design and build high-performance websites, mobile apps and AI systems for ambitious teams.",
+      "Extensions, loft conversions, renovations and new builds across west London. Fixed-price quotes, directly employed trades, finished to a standard we'd accept at home.",
     type: "website",
     locale: "en_GB",
     siteName: "koko builders",
   },
   twitter: {
     card: "summary_large_image",
-    title: "koko builders — Digital product studio",
+    title: "koko builders — Construction & renovation in London",
     description:
-      "We design and build high-performance websites, mobile apps and AI systems.",
+      "Extensions, loft conversions, renovations and new builds across west London.",
   },
   icons: {
     icon: [

@@ -4,36 +4,36 @@ import { Reveal } from "./ui/reveal";
 import { Section, SectionHeading } from "./ui/section-heading";
 
 const principles = [
-  "Senior-only team — no hand-offs to juniors",
-  "Fixed scope, fixed price, no surprise invoices",
-  "Weekly demos so you always see progress",
-  "Code and design files stay yours, forever",
+  "Directly employed trades — no chains of subbies",
+  "Fixed price agreed before we lift a tool",
+  "Photo updates every Friday, whatever the weather",
+  "12-month workmanship guarantee on every job",
 ];
 
 const process = [
   {
     step: "01",
-    title: "Discover",
+    title: "Survey",
     description:
-      "A focused sprint to map users, constraints and the metric that matters most.",
+      "We visit the property, measure up, check services and talk through what you actually want to achieve.",
   },
   {
     step: "02",
-    title: "Design",
+    title: "Quote",
     description:
-      "Prototypes and design systems tested with real people before a line of code.",
+      "A fixed-price, itemised quote with drawings, a build programme and no allowances that quietly grow.",
   },
   {
     step: "03",
     title: "Build",
     description:
-      "Production engineering in weekly increments, shipped behind flags from day one.",
+      "Our own trades on site, one site manager throughout, and a weekly photo log to your phone.",
   },
   {
     step: "04",
-    title: "Scale",
+    title: "Handover",
     description:
-      "Analytics, experimentation and support to keep improving after launch.",
+      "Snagging closed out before we leave, certificates handed over, and a 12-month guarantee behind it.",
   },
 ];
 
@@ -44,17 +44,15 @@ export function AboutSection() {
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <SectionHeading
-              eyebrow="About the studio"
+              eyebrow="About the firm"
               title={
                 <>
-                  A small studio with a{" "}
-                  <span className="font-serif italic text-fog-300">
-                    senior-only
-                  </span>{" "}
-                  team.
+                  Eighteen years of{" "}
+                  <span className="font-serif italic text-fog-300">doing it</span>{" "}
+                  properly.
                 </>
               }
-              description="koko builders was founded in 2018 by designers and engineers who were tired of bloated agency processes. We stay deliberately small so the people you meet are the people who build your product."
+              description="koko builders started in 2008 with one van and a rule we still keep: build every house like your own family is moving in. Today we run a directly employed team of 24 trades across west London, working for homeowners and small commercial clients who want the job done once."
             />
 
             <Reveal delay={200}>
@@ -74,10 +72,10 @@ export function AboutSection() {
 
             <Reveal delay={280}>
               <a
-                href="#contact"
+                href="#projects"
                 className="mt-9 inline-flex items-center gap-2 text-sm font-medium text-fog-100 transition-colors hover:text-brand-300"
               >
-                <span className="link-underline">Meet the people behind koko</span>
+                <span className="link-underline">See how the work turns out</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </Reveal>
@@ -90,8 +88,8 @@ export function AboutSection() {
 
               <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-white/10">
                 <Image
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
-                  alt="The koko builders team collaborating in the London studio"
+                  src="https://images.unsplash.com/photo-1504307651254-35680f356dfd"
+                  alt="koko builders trades working on a residential site"
                   fill
                   priority={false}
                   sizes="(max-width: 1024px) 90vw, 40vw"
@@ -102,10 +100,10 @@ export function AboutSection() {
                 <div className="absolute inset-x-5 bottom-5 flex items-center justify-between rounded-2xl border border-white/10 bg-ink-950/70 px-4 py-3 backdrop-blur-md">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.18em] text-fog-500">
-                      Where we work
+                      Based in
                     </p>
                     <p className="mt-0.5 text-sm font-medium text-fog-100">
-                      Hounslow, London
+                      Hounslow, west London
                     </p>
                   </div>
                   <span className="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/[0.05]">
@@ -116,8 +114,8 @@ export function AboutSection() {
 
               <div className="absolute -bottom-10 -left-10 hidden aspect-[4/3] w-[46%] overflow-hidden rounded-2xl border border-white/10 shadow-card sm:block">
                 <Image
-                  src="https://images.unsplash.com/photo-1497366216548-37526070297c"
-                  alt="The koko builders studio space"
+                  src="https://images.unsplash.com/photo-1568605114967-8130f3a36994"
+                  alt="A completed two-storey home extension"
                   fill
                   sizes="20vw"
                   className="object-cover"
@@ -126,10 +124,10 @@ export function AboutSection() {
 
               <div className="absolute -right-4 top-8 hidden animate-float rounded-2xl border border-white/10 bg-ink-900/90 px-4 py-3 shadow-card backdrop-blur-xl sm:block">
                 <p className="text-2xl font-semibold tracking-tight text-fog-100">
-                  8<span className="text-brand-300">+</span>
+                  18<span className="text-brand-300">yrs</span>
                 </p>
                 <p className="text-[10px] uppercase tracking-[0.16em] text-fog-500">
-                  Years building
+                  On the tools
                 </p>
               </div>
             </div>
