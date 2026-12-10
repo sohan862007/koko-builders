@@ -1,72 +1,164 @@
-"use client";
+import Image from "next/image";
+import { ArrowUpRight, Check } from "lucide-react";
+import { Reveal } from "./ui/reveal";
+import { Section, SectionHeading } from "./ui/section-heading";
+
+const principles = [
+  "Senior-only team — no hand-offs to juniors",
+  "Fixed scope, fixed price, no surprise invoices",
+  "Weekly demos so you always see progress",
+  "Code and design files stay yours, forever",
+];
+
+const process = [
+  {
+    step: "01",
+    title: "Discover",
+    description:
+      "A focused sprint to map users, constraints and the metric that matters most.",
+  },
+  {
+    step: "02",
+    title: "Design",
+    description:
+      "Prototypes and design systems tested with real people before a line of code.",
+  },
+  {
+    step: "03",
+    title: "Build",
+    description:
+      "Production engineering in weekly increments, shipped behind flags from day one.",
+  },
+  {
+    step: "04",
+    title: "Scale",
+    description:
+      "Analytics, experimentation and support to keep improving after launch.",
+  },
+];
 
 export function AboutSection() {
   return (
-    <section className="py-24 md:py-32 relative overflow-hidden" style={{ opacity: 1 }}>
-      {/* Section decorator */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-[var(--accent-purple)]/10 blur-xl opacity-30" aria-hidden="true" />
-        <div className="absolute bottom-0 right-0 w-64 h-64 rounded-[var(--radius)] bg-[var(--accent-blue)]/20 opacity-30" aria-hidden="true" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+    <Section id="about">
+      <div className="container-x">
+        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p className="inline-block px-4 py-1.5 rounded-full text-sm font-medium bg-gradient-to-r from-purple-500 to-blue-500 text-white mb-6">
-              About koko builders
-            </p>
-            <h2 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tighter text-white mb-8">
-              Digital Innovation Since 2024
-            </h2>
-            <p className="text-lg md:text-xl text-gray-400 leading-relaxed mb-8 max-w-xl">
-              At koko builders, we specialize in crafting digital experiences that push the boundaries of technology, design, and imagination. Our team of visionary designers and skilled developers collaborates to transform bold ideas into reality, delivering cutting-edge solutions that drive business growth and captivate audiences worldwide.
-            </p>
-            <div className="grid grid-cols-2 gap-4 mb-8">
-              <div className="p-4 rounded-xl bg-gray-900 border border-gray-700">
-                <div className="text-2xl font-bold text-[#A855F7]">12</div>
-                <div className="text-sm text-gray-400">Team Members</div>
-              </div>
-              <div className="p-4 rounded-xl bg-gray-900 border border-gray-700">
-                <div className="text-2xl font-bold text-[#A855F7]">50+</div>
-                <div className="text-sm text-gray-400">Projects Completed</div>
-              </div>
-              <div className="p-4 rounded-xl bg-gray-900 border border-gray-700">
-                <div className="text-2xl font-bold text-[#A855F7]">10+</div>
-                <div className="text-sm text-gray-400">Years Experience</div>
-              </div>
-              <div className="p-4 rounded-xl bg-gray-900 border border-gray-700">
-                <div className="text-2xl font-bold text-[#A855F7]">5</div>
-                <div className="text-sm text-gray-400">Continents</div>
-              </div>
-            </div>
-            <blockquote className="mt-8 pt-8 border-t border-gray-700 text-gray-400 border-solid">
-              <p className="text-lg leading-relaxed">
-                "koko builders transformed our vision into a stunning digital reality. Their attention to detail and commitment to excellence is unmatched."
-              </p>
-              <div className="mt-4 text-right text-sm text-gray-500">
-                — Tech Startup CEO
-              </div>
-            </blockquote>
+            <SectionHeading
+              eyebrow="About the studio"
+              title={
+                <>
+                  A small studio with a{" "}
+                  <span className="font-serif italic text-fog-300">
+                    senior-only
+                  </span>{" "}
+                  team.
+                </>
+              }
+              description="koko builders was founded in 2018 by designers and engineers who were tired of bloated agency processes. We stay deliberately small so the people you meet are the people who build your product."
+            />
+
+            <Reveal delay={200}>
+              <ul className="mt-9 space-y-3.5">
+                {principles.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-brand-400/30 bg-brand-500/15 text-brand-300">
+                      <Check className="h-3 w-3" />
+                    </span>
+                    <span className="text-[15px] leading-relaxed text-fog-300">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={280}>
+              <a
+                href="#contact"
+                className="mt-9 inline-flex items-center gap-2 text-sm font-medium text-fog-100 transition-colors hover:text-brand-300"
+              >
+                <span className="link-underline">Meet the people behind koko</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </Reveal>
           </div>
 
-          {/* About Stats Illustration */}
-          <div className="relative">
-            <div className="relative">
-              <div className="bg-[08090D] rounded-2xl p-8 border border-gray-700">
-                <svg className="w-20 h-20 mx-auto mb-6 text-[var(--accent-purple)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-                  <line x1="12" y1="22.08" x2="12" y2="12" />
-                </svg>
-                <h3 className="text-xl font-medium text-white mb-4">We Believe</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  That great design is intuitive, accessible, and serves the user first. We combine aesthetics with functionality to create experiences that delight users and drive results.
+          {/* image collage */}
+          <Reveal delay={140} className="relative">
+            <div className="relative ml-6 mt-6 sm:ml-10">
+              <div className="absolute -inset-6 rounded-[36px] bg-gradient-to-tr from-brand-500/15 via-transparent to-aqua/10 blur-2xl" />
+
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-white/10">
+                <Image
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
+                  alt="The koko builders team collaborating in the London studio"
+                  fill
+                  priority={false}
+                  sizes="(max-width: 1024px) 90vw, 40vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/20 to-transparent" />
+
+                <div className="absolute inset-x-5 bottom-5 flex items-center justify-between rounded-2xl border border-white/10 bg-ink-950/70 px-4 py-3 backdrop-blur-md">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.18em] text-fog-500">
+                      Where we work
+                    </p>
+                    <p className="mt-0.5 text-sm font-medium text-fog-100">
+                      Hounslow, London
+                    </p>
+                  </div>
+                  <span className="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/[0.05]">
+                    <ArrowUpRight className="h-4 w-4 text-fog-200" />
+                  </span>
+                </div>
+              </div>
+
+              <div className="absolute -bottom-10 -left-10 hidden aspect-[4/3] w-[46%] overflow-hidden rounded-2xl border border-white/10 shadow-card sm:block">
+                <Image
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c"
+                  alt="The koko builders studio space"
+                  fill
+                  sizes="20vw"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="absolute -right-4 top-8 hidden animate-float rounded-2xl border border-white/10 bg-ink-900/90 px-4 py-3 shadow-card backdrop-blur-xl sm:block">
+                <p className="text-2xl font-semibold tracking-tight text-fog-100">
+                  8<span className="text-brand-300">+</span>
+                </p>
+                <p className="text-[10px] uppercase tracking-[0.16em] text-fog-500">
+                  Years building
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
+        </div>
+
+        {/* process */}
+        <div className="mt-24 grid gap-px overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.06] sm:grid-cols-2 lg:grid-cols-4">
+          {process.map((item, index) => (
+            <Reveal key={item.step} delay={index * 70}>
+              <div className="group relative h-full bg-ink-950 p-6 transition-colors duration-500 hover:bg-ink-900 sm:p-7">
+                <div className="flex items-center justify-between">
+                  <span className="font-serif text-sm italic text-fog-500">
+                    {item.step}
+                  </span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-white/10 transition-colors duration-500 group-hover:bg-brand-400" />
+                </div>
+                <h3 className="mt-6 text-lg font-medium text-fog-100">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-fog-400">
+                  {item.description}
+                </p>
+                <span className="absolute inset-x-6 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-brand-400 to-transparent transition-transform duration-500 group-hover:scale-x-100" />
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,165 +1,233 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useInView } from "react-intersection-observer";
+import { useState } from "react";
+import { ArrowUpRight, Check, Sparkles } from "lucide-react";
+import { Reveal } from "./ui/reveal";
+import { Section, SectionHeading } from "./ui/section-heading";
+
+type Plan = {
+  name: string;
+  tagline: string;
+  monthly: number;
+  yearly: number;
+  features: string[];
+  cta: string;
+  popular?: boolean;
+};
+
+const plans: Plan[] = [
+  {
+    name: "Starter",
+    tagline: "For founders validating a first product.",
+    monthly: 29,
+    yearly: 23,
+    features: [
+      "One active project",
+      "Up to 5 pages or screens",
+      "Design + build",
+      "2 revision rounds",
+      "Email support",
+    ],
+    cta: "Start with Starter",
+  },
+  {
+    name: "Studio",
+    tagline: "For teams shipping and iterating monthly.",
+    monthly: 79,
+    yearly: 63,
+    features: [
+      "Two active projects",
+      "Unlimited pages & screens",
+      "Design system included",
+      "Unlimited revisions",
+      "Priority support (24h)",
+      "Monthly analytics report",
+    ],
+    cta: "Choose Studio",
+    popular: true,
+  },
+  {
+    name: "Scale",
+    tagline: "For companies that need a product partner.",
+    monthly: 199,
+    yearly: 159,
+    features: [
+      "Dedicated squad",
+      "Unlimited projects",
+      "AI & cloud engineering",
+      "Dedicated Slack channel",
+      "Same-day support",
+      "Quarterly strategy review",
+      "SLA guarantee",
+    ],
+    cta: "Talk to us",
+  },
+];
+
+const included = [
+  "No lock-in contracts",
+  "UK-based team",
+  "Weekly progress demos",
+  "You own all IP",
+];
 
 export function PricingSection() {
   const [yearly, setYearly] = useState(false);
-  const { ref, inView } = useInView({ threshold: 0.3 });
-
-  // Plan data - UK company pricing
-  const plans = [
-    {
-      id: "starter",
-      title: "Starter",
-      price: "/mo",
-      originalPrice: "£29",
-      features: [
-        "10 Projects",
-        "5 GB Storage",
-        "Email Support",
-        "Basic Analytics",
-        "1 User Seat",
-      ],
-      cta: "Get Started",
-      popular: false,
-    },
-    {
-      id: "professional",
-      title: "Professional",
-      price: "/mo",
-      originalPrice: "£79",
-      isPopular: true,
-      features: [
-        "Unlimited Projects",
-        "50 GB Storage",
-        "Priority Support",
-        "Advanced Analytics",
-        "5 User Seats",
-        "Custom Domain",
-      ],
-      cta: "Get Started",
-      popular: true,
-    },
-    {
-      id: "enterprise",
-      title: "Enterprise",
-      price: "/yr",
-      originalPrice: "£999",
-      yearlyPrice: "£99",
-      features: [
-        "Unlimited Projects",
-        "Unlimited Storage",
-        "24/7 Dedicated Support",
-        "Full Analytics Suite",
-        "Unlimited User Seats",
-        "SLA Guarantee",
-        "API Access",
-      ],
-      cta: "Contact Sales",
-      popular: false,
-    },
-  ];
-
-  // Toggle between monthly and yearly
-  useEffect(() => {
-    const stored = localStorage.getItem("nexora-pricing-plan");
-    if (stored) {
-      setYearly(stored === "yearly");
-    }
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem("nexora-pricing-plan", yearly ? "yearly" : "monthly");
-  }, [yearly]);
-
-  const getPrice = (plan: typeof plans[0]) => {
-    if (plan.id === "enterprise") {
-      return yearly ? plan.yearlyPrice : plan.price;
-    }
-    return yearly ? `£${Math.round(parseInt(plan.originalPrice) / 12)}+` : plan.originalPrice;
-  };
-
-  const getCta = (plan: typeof plans[0]) => {
-    if (plan.id === "enterprise") return "Contact Sales";
-    return yearly ? "Switch to Monthly" : "Switch to Yearly";
-  };
 
   return (
-    <section className="py-24 md:py-32 relative overflow-hidden" style={{ opacity: inView ? 1 : 0 }}>
-      {/* Section decorator */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-[var(--accent-purple)]/10 blur-xl opacity-30" aria-hidden="true" />
-        <div className="absolute bottom-0 right-0 w-64 h-64 rounded-[var(--radius)] bg-[var(--accent-blue)]/20 opacity-30" aria-hidden="true" />
-      </div>
+    <Section id="pricing" className="bg-ink-900/40">
+      <div className="container-x">
+        <div className="flex flex-col items-center text-center">
+          <SectionHeading
+            align="center"
+            eyebrow="Pricing"
+            title={
+              <>
+                Simple plans,{" "}
+                <span className="font-serif italic text-fog-300">no</span>{" "}
+                surprises.
+              </>
+            }
+            description="Transparent monthly pricing in pounds. Switch to annual billing and save 20%."
+          />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="transform transition-opacity ease-in-out" style={{ opacity: inView ? 1 : 0 }}>
-          <p className="inline-block px-4 py-1.5 rounded-full text-sm font-medium bg-gradient-to-r from-purple-500 to-blue-500 text-white mb-6">
-            Pricing Plans
-          </p>
-
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tighter text-white mb-8">
-            Choose Your Plan
-          </h2>
-
-          <p className="text-lg md:text-xl text-gray-400 leading-relaxed mb-10 max-w-2xl">
-            Simple, transparent pricing designed to grow with your business needs.
-          </p>
+          <Reveal delay={200}>
+            <div className="mt-9 inline-flex items-center gap-3 rounded-full border border-white/[0.08] bg-white/[0.03] p-1.5">
+              <button
+                type="button"
+                onClick={() => setYearly(false)}
+                aria-pressed={!yearly}
+                className={`rounded-full px-4 py-2 text-[12.5px] font-medium transition-all duration-300 ${
+                  !yearly ? "bg-fog-100 text-ink-950" : "text-fog-400 hover:text-fog-100"
+                }`}
+              >
+                Monthly
+              </button>
+              <button
+                type="button"
+                onClick={() => setYearly(true)}
+                aria-pressed={yearly}
+                className={`flex items-center gap-2 rounded-full px-4 py-2 text-[12.5px] font-medium transition-all duration-300 ${
+                  yearly ? "bg-fog-100 text-ink-950" : "text-fog-400 hover:text-fog-100"
+                }`}
+              >
+                Yearly
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
+                    yearly
+                      ? "bg-emerald-500/15 text-emerald-600"
+                      : "bg-emerald-400/10 text-emerald-300"
+                  }`}
+                >
+                  -20%
+                </span>
+              </button>
+            </div>
+          </Reveal>
         </div>
 
-        {/* Pricing Plans Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-8">
-          {plans.map((plan) => (
-            <article
-              key={plan.id}
-              className="rounded-2xl bg-gray-900 border border-gray-700 overflow-hidden transform hover:shadow-xl transition-all duration-300"
-              style={{ opacity: 0, transform: 'translateY(20px)' }}
-            >
-              {/* Plan Header */}
-              <div className="p-6 border-b border-gray-700">
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <h3 className="text-xl font-medium text-white">{plan.title}</h3>
-                    {plan.isPopular && (
-                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium bg-gradient-to-r from-purple-500 to-blue-500 text-purple-200">
-                        Most Popular
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-right">
-                    <p className="text-3xl font-bold text-white">{getPrice(plan)}</p>
-                    <p className="text-gray-400 text-sm">{plan.price}</p>
-                  </div>
-                </div>
+        <div className="mt-14 grid gap-4 lg:grid-cols-3">
+          {plans.map((plan, index) => {
+            const price = yearly ? plan.yearly : plan.monthly;
+            const total = price * 12;
 
-                {/* CTA Button */}
-                <div className="mt-4">
-                  <button
-                    className="w-full px-6 py-3 rounded-full bg-[#A855F7] text-white font-medium transition-all hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#A855F7]"
+            return (
+              <Reveal key={plan.name} delay={index * 80} className="h-full">
+                <div
+                  className={`relative h-full rounded-3xl p-px ${
+                    plan.popular
+                      ? "bg-gradient-to-b from-brand-400/70 via-brand-500/25 to-transparent shadow-glow"
+                      : "bg-white/[0.08]"
+                  }`}
+                >
+                  <div
+                    className={`flex h-full flex-col rounded-[23px] p-7 ${
+                      plan.popular ? "bg-ink-950" : "bg-ink-950/80"
+                    }`}
                   >
-                    {getCta(plan)}
-                  </button>
-                </div>
-              </div>
-
-              {/* Features List */}
-              <ul className="p-6 space-y-2 text-gray-300 line-clamp-6">
-                {plan.features.map((feature, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center shrink-0">
-                      <svg className="w-3 h-3 text-green-400" viewBox="0 0 24 24">
-                        <path d="M20 6L9 17l-5-5" />
-                      </svg>
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="text-lg font-medium tracking-tight text-fog-100">
+                          {plan.name}
+                        </h3>
+                        <p className="mt-1.5 max-w-[15rem] text-[13px] leading-relaxed text-fog-500">
+                          {plan.tagline}
+                        </p>
+                      </div>
+                      {plan.popular ? (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-brand-400/30 bg-brand-500/15 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-brand-300">
+                          <Sparkles className="h-3 w-3" />
+                          Popular
+                        </span>
+                      ) : null}
                     </div>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+
+                    <div className="mt-7 flex items-end gap-1.5">
+                      <span className="text-4xl font-semibold tracking-tight text-fog-100 tabular-nums">
+                        £{price}
+                      </span>
+                      <span className="pb-1 text-sm text-fog-500">/month</span>
+                    </div>
+                    <p className="mt-1.5 h-5 text-[11.5px] text-fog-500">
+                      {yearly
+                        ? `Billed £${total.toLocaleString("en-GB")} yearly`
+                        : "Billed monthly, cancel anytime"}
+                    </p>
+
+                    <a
+                      href="#contact"
+                      className={`btn mt-6 w-full ${
+                        plan.popular ? "btn-primary" : "btn-ghost"
+                      }`}
+                    >
+                      {plan.cta}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+
+                    <div className="my-6 h-px w-full bg-white/[0.07]" />
+
+                    <ul className="space-y-3">
+                      {plan.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2.5">
+                          <span
+                            className={`mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full ${
+                              plan.popular
+                                ? "bg-brand-500/20 text-brand-300"
+                                : "bg-white/[0.06] text-fog-300"
+                            }`}
+                          >
+                            <Check className="h-2.5 w-2.5" />
+                          </span>
+                          <span className="text-[13px] leading-relaxed text-fog-300">
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
+
+        <Reveal delay={120}>
+          <div className="mt-8 flex flex-col items-center justify-between gap-5 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-6 py-5 sm:flex-row">
+            <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+              {included.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-2 text-[12px] text-fog-400"
+                >
+                  <Check className="h-3.5 w-3.5 text-brand-400" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="text-[11.5px] text-fog-500">Prices exclude VAT.</p>
+          </div>
+        </Reveal>
       </div>
-    </section>
+    </Section>
   );
 }

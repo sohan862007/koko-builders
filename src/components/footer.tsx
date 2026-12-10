@@ -1,185 +1,198 @@
 "use client";
 
 import { useState } from "react";
-import { Globe, Link } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Github, Mail } from "lucide-react";
+import { Logo } from "./ui/logo";
+
+const studioLinks = [
+  { href: "#about", label: "About" },
+  { href: "#work", label: "Work" },
+  { href: "#insights", label: "Insights" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#contact", label: "Contact" },
+];
+
+const serviceLinks = [
+  "AI & machine learning",
+  "Web platforms",
+  "Mobile apps",
+  "Product design",
+  "Cloud & DevOps",
+  "Automation",
+];
 
 export function Footer() {
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterSuccess, setNewsletterSuccess] = useState(false);
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setNewsletterSuccess(true);
-
-    setTimeout(() => {
-      setNewsletterSuccess(false);
-      setNewsletterEmail("");
-    }, 3000);
+  const handleSubscribe = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return;
+    setSubscribed(true);
+    setEmail("");
+    window.setTimeout(() => setSubscribed(false), 4000);
   };
 
   return (
-    <footer className="bg-[08090D] border-t border-[2A2D3A]">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        {/* Top Row: Logo + Nav */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 mb-12">
-          {/* Logo Column */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#A855F7] to-[#3B82F6] flex items-center justify-center">
-                <Globe className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-xl font-bold tracking-tighter text-[#F0F2F5]">NEXORA</span>
-            </div>
+    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-ink-950">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 bg-gradient-to-b from-brand-600/10 to-transparent"
+        aria-hidden="true"
+      />
 
-            <p className="text-[var(--muted)] text-sm leading-relaxed">
-              We craft digital experiences that push the boundaries of technology, design, and imagination.
+      <div className="container-x pb-10 pt-16 sm:pt-20">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_0.7fr_0.9fr_1fr]">
+          <div>
+            <Logo size="md" />
+            <p className="mt-5 max-w-xs text-[13px] leading-relaxed text-fog-400">
+              A London digital product studio designing and building websites,
+              apps and AI systems for ambitious teams.
             </p>
-          </div>
 
-          {/* Quick Links Column */}
-          <div>
-            <h4 className="text-white font-medium mb-4">Quick Links</h4>
-            <nav className="space-y-3">
+            <div className="mt-6 flex items-center gap-2.5">
               <a
-                href="#"
-                className="hover:text-[#A855F7] transition-colors"
-              >Home</a>
-              <a
-                href="#about"
-                className="hover-text-[#A855F7] transition-colors"
-              >About</a>
-              <a
-                href="#services"
-                className="hover-text-[#A855F7] transition-colors"
-              >Services</a>
-              <a
-                href="#projects"
-                className="hover-text-[#A855F7] transition-colors"
-              >Projects</a>
-              <a
-                href="#dashboard"
-                className="hover-text-[#A855F7] transition-colors"
-              >Dashboard</a>
-            </nav>
-          </div>
-
-          {/* Services Column */}
-          <div>
-            <h4 className="text-white font-medium mb-4">Services</h4>
-            <nav className="space-y-3">
-              <a
-                href="#"
-                className="hover-text-[#A855F7] transition-colors"
-              >AI & Machine Learning</a>
-              <a
-                href="#"
-                className="hover-text-[#A855F7] transition-colors"
-              >Web Development</a>
-              <a
-                href="#"
-                className="hover-text-[#A855F7] transition-colors"
-              >App Development</a>
-              <a
-                href="#"
-                className="hover-text-[#A855F7] transition-colors"
-              >UI/UX Design</a>
-              <a
-                href="#"
-                className="hover-text-[#A855F7] transition-colors"
-              >Cloud Solutions</a>
-              <a
-                href="#"
-                className="hover-text-[#A855F7] transition-colors"
-              >Digital Automation</a>
-            </nav>
-          </div>
-
-          {/* Contact Column */}
-          <div>
-            <h4 className="text-white font-medium mb-4">Contact</h4>
-            <nav className="space-y-3">
-              <a
-                href="mailto:hello@nexora.co.uk"
-                className="hover-text-[#A855F7] transition-colors"
-              >hello@nexora.co.uk</a>
-            </nav>
-          </div>
-        </div>
-
-        {/* Bottom Row: Social + Newsletter */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-12 border-t border-[2A2D3A] pb-8">
-          {/* Social Media */}
-          <div>
-            <h4 className="text-white font-medium mb-4">Follow Us</h4>
-            <div className="flex gap-3">
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-[var(--border)] flex items-center justify-center hover:bg-[var(--accent-purple)] transition-colors"
+                href="https://github.com/sohan862007"
+                target="_blank"
+                rel="noreferrer noopener"
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-fog-300 transition-colors hover:border-white/25 hover:text-fog-100"
+                aria-label="koko builders on GitHub"
               >
-                <Link className="w-5 h-5 text-[#8B95A8]" />
+                <Github className="h-4 w-4" />
               </a>
               <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-[var(--border)] flex items-center justify-center hover:bg-[var(--accent-purple)] transition-colors"
+                href="mailto:hello@kokobuilders.co.uk"
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-fog-300 transition-colors hover:border-white/25 hover:text-fog-100"
+                aria-label="Email koko builders"
               >
-                <Link className="w-5 h-5 text-[#8B95A8]" />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-[var(--border)] flex items-center justify-center hover:bg-[var(--accent-purple)] transition-colors"
-              >
-                <Link className="w-5 h-5 text-[#8B95A8]" />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-[var(--border)] flex items-center justify-center hover:bg-[var(--accent-purple)] transition-colors"
-              >
-                <Link className="w-5 h-5 text-[#8B95A8]" />
+                <Mail className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          {/* Newsletter Subscription */}
+          <nav aria-label="Studio">
+            <h3 className="text-[10px] uppercase tracking-[0.2em] text-fog-500">
+              Studio
+            </h3>
+            <ul className="mt-4 space-y-2.5">
+              {studioLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-[13px] text-fog-300 transition-colors hover:text-fog-100"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <div>
-            <h4 className="text-white font-medium mb-4">Newsletter</h4>
-            <p className="text-[var(--muted)] text-sm mb-4">
-              Get weekly insights on AI, design, and digital innovation delivered to your inbox.
-            </p>
-            <form
-              onSubmit={handleNewsletterSubmit}
-              className="flex gap-3"
+            <h3 className="text-[10px] uppercase tracking-[0.2em] text-fog-500">
+              Services
+            </h3>
+            <ul className="mt-4 space-y-2.5">
+              {serviceLinks.map((service) => (
+                <li key={service}>
+                  <a
+                    href="#services"
+                    className="text-[13px] text-fog-300 transition-colors hover:text-fog-100"
+                  >
+                    {service}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-[10px] uppercase tracking-[0.2em] text-fog-500">
+              Get in touch
+            </h3>
+
+            <address className="mt-4 space-y-0.5 text-[13px] not-italic leading-relaxed text-fog-300">
+              <p>66 St. Leonards Gardens</p>
+              <p>Hounslow, Greater London</p>
+              <p>TW5 9DH</p>
+              <p>United Kingdom</p>
+            </address>
+
+            <a
+              href="mailto:hello@kokobuilders.co.uk"
+              className="mt-3 inline-flex items-center gap-1.5 text-[13px] text-fog-200 transition-colors hover:text-brand-300"
             >
-              <input
-                type="email"
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="Enter your email"
-                className="
-                  flex-1 px-4 py-3 rounded-lg bg-[var(--border)]
-                  text-[#F0F2F5] placeholder-[#8B95A8] focus:outline-none focus:ring-2 focus:ring-[#A855F7]
-                "
-                required
-              />
-              <button
-                type="submit"
-                className="
-                  px-5 py-3 rounded-full bg-[#A855F7] text-white font-medium transition-all hover:opacity-90
-                "
+              hello@kokobuilders.co.uk
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+
+            <form onSubmit={handleSubscribe} className="mt-6">
+              <label
+                htmlFor="newsletter"
+                className="block text-[11px] text-fog-500"
               >
-                Subscribe
-              </button>
+                Monthly notes on design &amp; engineering
+              </label>
+              <div className="mt-2 flex gap-2">
+                <input
+                  id="newsletter"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="you@company.co.uk"
+                  className="min-w-0 flex-1 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-[12.5px] text-fog-100 outline-none transition-colors placeholder:text-fog-500 focus:border-brand-400/60"
+                />
+                <button
+                  type="submit"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-fog-100 text-ink-950 transition-colors hover:bg-white"
+                  aria-label="Subscribe to the newsletter"
+                >
+                  {subscribed ? (
+                    <Check className="h-4 w-4" />
+                  ) : (
+                    <ArrowUpRight className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
+              <p
+                className={`mt-2 text-[11px] text-emerald-400 transition-opacity duration-300 ${
+                  subscribed ? "opacity-100" : "opacity-0"
+                }`}
+                role="status"
+              >
+                You are on the list. See you next month.
+              </p>
             </form>
-            {newsletterSuccess && (
-              <p className="mt-3 text-green-400 text-sm">Thank you for subscribing!</p>
-            )}
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="mt-12 pt-12 border-t border-[2A2D3A] text-center text-[var(--muted)]">
-          <p className="text-sm">
-            2026 koko builders. All rights reserved.
+        {/* giant wordmark */}
+        <div className="mt-16 select-none border-t border-white/[0.06] pt-10">
+          <p
+            aria-hidden="true"
+            className="text-center text-[clamp(2.5rem,11vw,9rem)] font-semibold leading-none tracking-tightest text-white/[0.06]"
+          >
+            koko
+            <span className="font-serif italic"> builders</span>
           </p>
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-6 sm:flex-row">
+          <p className="text-[11.5px] text-fog-500">
+            © 2026 koko builders. All rights reserved.
+          </p>
+          <div className="flex items-center gap-5">
+            <p className="text-[11.5px] text-fog-500">Designed &amp; built in London</p>
+            <a
+              href="#home"
+              className="group inline-flex items-center gap-1.5 text-[11.5px] text-fog-400 transition-colors hover:text-fog-100"
+            >
+              Back to top
+              <span className="grid h-6 w-6 place-items-center rounded-full border border-white/10 bg-white/[0.03] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-white/25">
+                <ArrowUp className="h-3 w-3" />
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>

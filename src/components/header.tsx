@@ -1,171 +1,198 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Menu, X, Search, Sun, Moon, Star, Globe } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Logo } from "./ui/logo";
+
+const NAV_LINKS = [
+  { href: "#services", label: "Services" },
+  { href: "#work", label: "Work" },
+  { href: "#insights", label: "Insights" },
+  { href: "#pricing", label: "Pricing" },
+];
 
 export function Navigation() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string>("");
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
-    const storedMode = localStorage.getItem("nexora-theme");
-    if (storedMode) {
-      setIsDarkMode(storedMode === "dark");
-    } else if (prefersDark.matches) {
-      setIsDarkMode(true);
-    }
-
-    const handleChange = (e: MediaQueryListEvent) => {
-      setIsDarkMode(e.matches);
-      localStorage.setItem("nexora-theme", e.matches ? "dark" : "light");
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      const height =
+        document.documentElement.scrollHeight - window.innerHeight || 1;
+      setProgress(Math.min(y / height, 1));
     };
-    prefersDark.addEventListener("change", handleChange);
-    return () => {
-      prefersDark.removeEventListener("change", handleChange);
-    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const toggleSearch = () => setIsSearchOpen(!isSearchOpen);
-  const toggleTheme = () => setIsDarkMode(!isDarkMode);
+  useEffect(() => {
+    const ids = ["services", "work", "insights", "pricing", "contact"];
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
 
-  const themeBgClass = isDarkMode ? "bg-[08090D]" : "bg-[F8FAFC]";
-  const textClass = isDarkMode ? "text-[F0F2F5]" : "text-[1E293B]";
-  const borderClass = isDarkMode ? "border-gray-700" : "border-gray-200";
-  const bgClass = isDarkMode ? "bg-gray-900" : "white";
-  const menuLinkColor = isDarkMode ? "text-[F0F2F5]" : "text-[1E293B]";
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[var(--background)] transition-colors">
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        {/* Logo */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#A855F7] to-[#3B82F6] flex items-center justify-center">
-            <Sun className="w-6 h-6 text-white" />
-          </div>
-          <span className="text-xl font-bold tracking-tighter">
-            {isDarkMode ? "koko builders" : "koko builders"}
-          </span>
-        </div>
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* scroll progress */}
+      <div
+        className="absolute inset-x-0 top-0 h-px origin-left bg-gradient-to-r from-brand-500 via-brand-300 to-aqua transition-opacity duration-300"
+        style={{ transform: `scaleX(${progress})`, opacity: progress > 0.01 ? 1 : 0 }}
+        aria-hidden="true"
+      />
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={toggleMenu}
-          className="md:hidden p-2 rounded-lg hover:bg-[var(--border)] transition-colors"
-          aria-label="Toggle menu"
+      <div
+        className={`container-x transition-all duration-500 ${
+          scrolled ? "pt-3" : "pt-4 sm:pt-6"
+        }`}
+      >
+        <div
+          className={`flex h-14 items-center justify-between rounded-full px-3.5 transition-all duration-500 sm:px-5 ${
+            scrolled
+              ? "glass border border-white/10 shadow-[0_24px_70px_-30px_rgba(0,0,0,0.95)]"
+              : "border border-transparent"
+          }`}
         >
-          {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+          <Logo />
 
-        {/* Desktop Nav */}
-        <div className="hidden md:block flex items-center gap-8">
-          <a
-            href="#about"
-            className={`hover:text-[#A855F7] transition-colors ${isMenuOpen ? "block" : "hidden"} flex items-center gap-2`}
-          >
-            <Star className="w-5 h-5" /> About
-          </a>
-          <a
-            href="#services"
-            className={`hover-text-[#A855F7] transition-colors ${isMenuOpen ? "block" : "hidden"} flex items-center gap-2`}
-          >
-            <Globe className="w-5 h-5" /> Services
-          </a>
-          <a
-            href="#projects"
-            className={`hover-text-[#A855F7] transition-colors ${isMenuOpen ? "block" : "hidden"} flex items-center gap-2`}
-          >
-            <Star className="w-5 h-5" /> Projects
-          </a>
-          <a
-            href="#dashboard"
-            className={`hover-text-[#A855F7] transition-colors ${isMenuOpen ? "block" : "hidden"} flex items-center gap-2`}
-          >
-            <Star className="w-5 h-5" /> Dashboard
-          </a>
-          <a
-            href="#pricing"
-            className={`hover-text-[#A855F7] transition-colors ${isMenuOpen ? "block" : "hidden"} flex items-center gap-2`}
-          >
-            <Star className="w-5 h-5" /> Pricing
-          </a>
-          <a
-            href="#contact"
-            className={`hover-text-[#A855F7] transition-colors ${isMenuOpen ? "block" : "hidden"} flex items-center gap-2`}
-          >
-            <Star className="w-5 h-5" /> Contact
-          </a>
-          <button
-            onClick={toggleTheme}
-            className={`ml-4 rounded-full p-2 hover:bg-[var(--border)] transition-colors ${isMenuOpen ? "hidden" : ""}`}
-            aria-label="Toggle dark mode"
-          >
-            {isDarkMode ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
-          </button>
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+            {NAV_LINKS.map((link) => {
+              const isActive = active === link.href.replace("#", "");
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`relative rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-300 ${
+                    isActive
+                      ? "text-fog-100"
+                      : "text-fog-400 hover:text-fog-100"
+                  }`}
+                >
+                  {isActive ? (
+                    <span className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.05]" />
+                  ) : null}
+                  <span className="relative">{link.label}</span>
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <a
+              href="#contact"
+              className="group hidden items-center gap-1.5 rounded-full bg-fog-100 px-5 py-2.5 text-[13px] font-medium text-ink-950 transition-all duration-300 hover:bg-white hover:shadow-[0_0_40px_-8px_rgba(255,255,255,0.45)] sm:inline-flex"
+            >
+              Start a project
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-fog-100 transition-colors hover:bg-white/[0.07] md:hidden"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
-
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="fixed inset-0 z-40 bg-[08090D]/90 backdrop-blur-xl">
-            <div className="max-w-md mx-auto py-16 flex flex-col gap-6">
-              <a
-                href="#about"
-                className="text-2xl font-bold text-white hover:text-[#A855F7] transition-colors"
-              >About</a>
-              <a
-                href="#services"
-                className="text-2xl font-bold text-white hover:text-[#A855F7] transition-colors"
-              >Services</a>
-              <a
-                href="#projects"
-                className="text-2xl font-bold text-white hover:text-[#A855F7] transition-colors"
-              >Projects</a>
-              <a
-                href="#dashboard"
-                className="text-2xl font-bold text-white hover:text-[#A855F7] transition-colors"
-              >Dashboard</a>
-              <a
-                href="#pricing"
-                className="text-2xl font-bold text-white hover:text-[#A855F7] transition-colors"
-              >Pricing</a>
-              <a
-                href="#contact"
-                className="text-2xl font-bold text-white hover:text-[#A855F7] transition-colors"
-              >Contact</a>
-              <button
-                onClick={toggleMenu}
-                className="align-self-end text-white"
-                aria-label="Close menu"
-              >
-                <X className="w-8 h-8" />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Mobile Search */}
-        {isSearchOpen && (
-          <div className="fixed inset-0 z-40 bg-[08090D]/90 backdrop-blur-xl">
-            <div className="max-w-md mx-auto py-12 px-4 flex flex-col gap-4">
-              <input
-                type="search"
-                placeholder="Search..."
-                className="w-full px-4 py-3 rounded-lg bg-[var(--border)] text-[#F0F2F5] focus:outline-none focus:ring-2 focus:ring-[#A855F7]"
-                aria-label="Search"
-              />
-              <button
-                onClick={toggleSearch}
-                className="self-end text-gray-400"
-                aria-label="Close search"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-        )}
       </div>
-    </nav>
+
+      {/* Mobile menu */}
+      <div
+        id="mobile-menu"
+        className={`fixed inset-0 top-0 z-40 md:hidden ${
+          open ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+        aria-hidden={!open}
+      >
+        <div
+          className={`absolute inset-0 bg-ink-950/95 backdrop-blur-xl transition-opacity duration-300 ${
+            open ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={() => setOpen(false)}
+        />
+        <div className="relative flex h-full flex-col px-6 pb-10 pt-28">
+          <nav className="flex flex-col" aria-label="Mobile">
+            {[...NAV_LINKS, { href: "#contact", label: "Contact" }].map(
+              (link, index) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className={`group flex items-center justify-between border-b border-white/[0.07] py-5 transition-all duration-500 ${
+                    open
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-4 opacity-0"
+                  }`}
+                  style={{ transitionDelay: `${80 + index * 55}ms` }}
+                >
+                  <span className="flex items-baseline gap-4">
+                    <span className="font-serif text-xs italic text-fog-500">
+                      0{index + 1}
+                    </span>
+                    <span className="text-3xl font-medium tracking-tight text-fog-100">
+                      {link.label}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 text-fog-500 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-400" />
+                </a>
+              )
+            )}
+          </nav>
+
+          <div className="mt-auto space-y-4">
+            <a
+              href="mailto:hello@kokobuilders.co.uk"
+              className="block text-sm text-fog-400"
+            >
+              hello@kokobuilders.co.uk
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setOpen(false)}
+              className="btn btn-primary w-full"
+            >
+              Start a project
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
   );
 }
