@@ -136,7 +136,11 @@ export function TestimonialsSection() {
                         <span className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-brand-300">
                           <Quote className="h-4 w-4" />
                         </span>
-                        <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+                        <div
+                          className="flex gap-0.5"
+                          role="img"
+                          aria-label="5 out of 5 stars"
+                        >
                           {Array.from({ length: 5 }).map((_, star) => (
                             <Star
                               key={star}
