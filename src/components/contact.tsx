@@ -81,7 +81,7 @@ export default function ContactSection() {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText("hello@kokobuilders.co.uk");
+      await navigator.clipboard.writeText("bommaramshiva77@gmail.com");
     } catch {
       // Clipboard access can be blocked; the mail link below still works.
     }
@@ -167,7 +167,7 @@ export default function ContactSection() {
                       Email
                     </span>
                     <span className="mt-1 block text-sm text-fog-100">
-                      hello@kokobuilders.co.uk
+                      bommaramshiva77@gmail.com
                     </span>
                     <span
                       className="mt-1 block text-[11px] text-fog-500"
@@ -232,7 +232,7 @@ export default function ContactSection() {
             <Reveal delay={320}>
               <div className="mt-8 flex items-center gap-3">
                 <a
-                  href="mailto:hello@kokobuilders.co.uk?subject=Project%20enquiry"
+                  href="mailto:bommaramshiva77@gmail.com?subject=Project%20enquiry"
                   className="inline-flex items-center gap-2 text-[13px] text-fog-400 transition-colors hover:text-fog-100"
                 >
                   <span className="link-underline">Or email us directly</span>

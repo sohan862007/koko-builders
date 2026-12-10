@@ -177,11 +177,11 @@ export function Navigation() {
 
           <div className="mt-auto space-y-4">
             <a
-              href="mailto:hello@kokobuilders.co.uk"
+              href="mailto:bommaramshiva77@gmail.com"
               className="flex items-center gap-2 text-sm text-fog-400"
             >
               <Phone className="h-4 w-4" />
-              hello@kokobuilders.co.uk
+              bommaramshiva77@gmail.com
             </a>
             <a
               href="#contact"

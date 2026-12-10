@@ -52,13 +52,13 @@ export function Footer() {
 
             <div className="mt-6 flex flex-col gap-2">
               <a
-                href="mailto:shadulbaba123456@gmail.com"
+                href="mailto:bommaramshiva77@gmail.com"
                 className="group inline-flex w-fit min-h-[36px] items-center gap-2.5 text-[13px] text-fog-200 transition-colors hover:text-brand-300"
               >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-fog-300 transition-colors group-hover:border-white/25 group-hover:text-fog-100">
                   <Mail className="h-4 w-4" />
                 </span>
-                shadulbaba123456@gmail.com
+                bommaramshiva77@gmail.com
               </a>
               <span className="text-[11.5px] text-fog-500">
                 Mon–Fri, 7:30am–5:30pm
@@ -115,10 +115,10 @@ export function Footer() {
             </address>
 
             <a
-              href="mailto:shadulbaba123456@gmail.com"
+              href="mailto:bommaramshiva77@gmail.com"
               className="mt-3 inline-flex min-h-[26px] items-center gap-1.5 break-all text-[13px] text-fog-200 transition-colors hover:text-brand-300"
             >
-              shadulbaba123456@gmail.com
+              bommaramshiva77@gmail.com
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
             </a>
 
